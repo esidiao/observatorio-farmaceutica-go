@@ -1,67 +1,58 @@
-# Fonte de geração do livro (book-src)
+# Fonte de geração da edição Censo 2025 (book-src)
 
-Scripts Python (reportlab) que geram `CRF-GO_Livro_Formacao_Farmaceutica_GO.pdf` — a
-edição revisada 17×24cm com sumário navegável, ficha catalográfica, mapa e 15
-figuras. **Rode tudo com o diretório de trabalho dentro de `book-src/`** (os
-caminhos de imagem em `book_content.py` são relativos a essa pasta).
+Gera o livro (`../CRF-GO_Livro_Formacao_Farmaceutica_GO.pdf`) e o painel (`../index.html`).
+**Rode tudo de dentro de `book-src/`.** As fontes da edição Censo 2024 estão preservadas em
+`../edicoes/censo-2024/book-src/`.
 
 ## Dependências
 
 ```
-pip install reportlab pypdf pillow matplotlib
+pip install pandas openpyxl reportlab pypdf pillow matplotlib
 ```
 
-Fontes: usa Georgia do Windows (`C:\Windows\Fonts\georgia*.ttf`), registrada em
-`build_edition_v2.py`. Em outro SO, troque `FONTS_DIR` e os nomes dos arquivos
-`.ttf` por uma fonte serifada equivalente instalada localmente.
+Fontes: Georgia do Windows (`C:\Windows\Fonts\georgia*.ttf`).
 
-## Como reconstruir o PDF do zero
+## Do microdado ao produto
 
-```bash
-cd book-src
-python build_charts.py       # gera 10 dos 15 fig_*.png (a partir de current_data.json)
-python build_charts2.py      # gera mais 4 fig_*.png (situação, avaliação, centro-oeste, cenários)
-python build_map.py          # gera fig_mapa_oferta.png (a partir de go_geo.json)
-python build_edition_v2.py   # monta o miolo completo -> edition_body_17x24.pdf (67 páginas com capa)
+Os microdados não estão no repositório. Para 2025, o INEP publica sete tabelas; traduza-as antes
+com `etl/censo2025_adaptador.py --origem <dados> --saida <dir> --rotulo FARMACIA` do repositório
+`observatorio-formacao-farmaceutica` (aborta se os totais não fecharem). A planilha do CPC 2023 é
+lida do caminho em `OBS_CPC_XLSX`.
+
+```
+python dados_go.py --ano 2024 --censo-dir <dir 2024> --saida numeros_2024.json
+python dados_go.py --ano 2025 --censo-dir <dir 2025> --saida numeros_2025.json \
+    --local-oferta <dados>/ces2025_microdados_tabela_local_oferta.csv
+python conferir_2024.py      # prova que o método reproduz a edição anterior
+python montar_data.py        # numeros -> current_data.json (o DATA do painel)
+python build_charts.py
+python build_charts2.py
+python build_map.py
+python build_edition_v2.py   # miolo + capa institucional -> ../CRF-GO_Livro_...pdf
+python build_painel.py       # painel, planilha Excel e PDF embutidos -> ../index.html
 ```
 
-`build_edition_v2.py` já mescla a capa original (`book_with_cover_logo.pdf`,
-página 1 — **nunca regenerar essa capa**, é o arquivo institucional preservado)
-com o miolo gerado, produzindo o PDF final de 67 páginas.
-
-Depois, para reincrustar no HTML do observatório:
-
-```bash
-# edite embed_pdf.py se o caminho do HTML/Desktop mudou de máquina
-python embed_pdf.py
-```
+Sem os microdados, dá para reconstruir livro e painel a partir dos `numeros_*.json` versionados
+(comece em `montar_data.py`).
 
 ## Arquivos
 
 | Arquivo | Papel |
 |---|---|
-| `book_content.py` + `book_content_part2.py` | Todo o conteúdo do livro (238 blocos: partes, capítulos, parágrafos, tabelas, figuras) como tuplas Python. **Editar aqui para mudar texto/dados.** |
-| `build_edition_v2.py` | Motor de composição: estilos, página 17×24cm, sumário navegável (multiBuild + TableOfContents), bookmarks, cabeçalho par/ímpar, ficha catalográfica, expediente, colofão. |
-| `build_charts.py`, `build_charts2.py` | Geram os 14 gráficos matplotlib (paleta navy `#16304F` / dourado `#B8893B`). |
-| `build_map.py` | Gera o mapa coroplético de Goiás (246 municípios) a partir do GeoJSON. |
-| `logo_reportlab.py` | Desenha a logo CRF-GO (ícone vetorizado + wordmark) em qualquer canvas reportlab — usado nos cabeçalhos. |
-| `icon_traced3.svg` | Traçado vetorial do ícone (modo polígono — fiel ao original, com o entalhe central e o floreio na base preservados). |
-| `current_data.json` | Snapshot do `DATA` do HTML (`obs-data`) usado para gerar os gráficos/mapa — se os dados do observatório mudarem, re-extrair este JSON antes de rodar os builders. |
-| `go_geo.json` | GeoJSON dos 246 municípios de Goiás (extraído do HTML). |
-| `book_with_cover_logo.pdf` | **Capa institucional preservada** (A4, página 1) — nunca alterar. |
-| `embed_pdf.py` | Reincrusta o PDF final como base64 no `window.PDF_B64` do HTML do observatório. |
+| `dados_go.py` | Todo número que vem do Censo, e os índices das 27 UFs. |
+| `insumos_externos.json` | O que não vem do Censo: população, Farmácia Popular, Conceito ENADE por UF. |
+| `conferir_2024.py` / `REPRODUCAO_2024.md` | Reprodução da edição anterior e o que não reproduz. |
+| `montar_data.py` | Monta o `DATA` (KPIs, índices, cruzamentos, regiões, municípios). |
+| `book_numeros.py`, `formato.py` | Números formatados usados no texto; guardas que param o build se uma frase deixar de ser verdadeira. |
+| `book_content.py` + `book_content_part2.py` | Texto do livro. **Edite aqui o texto**; os números entram por variável. |
+| `build_edition_v2.py` | Composição 17×24 cm, sumário navegável, ficha catalográfica, capa. |
+| `build_charts*.py`, `build_map.py` | Figuras e mapa. |
+| `build_painel.py` | Parte do painel preservado de 2024 e troca textos, dados, Excel e PDF. |
+| `book_with_cover_logo.pdf` | **Capa institucional preservada** (página 1) — nunca alterar. |
 
 ## Gotchas
 
-- `book_content.py`/`FIGURE()` guarda `width_mm` calibrado para a página A4 antiga;
-  `build_edition_v2.py::add_figure()` já limita (`min(width_mm, CONTENT_W_MM)`)
-  para a página 17×24cm menor — não precisa reduzir os valores manualmente.
-- O sumário e a lista de figuras/tabelas usam paginação real via
-  `doc.multiBuild()` (múltiplas passadas até convergir) — **não** trocar por
-  `doc.build()` simples, ou os números de página somem.
-- Cabeçalho par/ímpar lê `toc._lastEntries` (não `toc._entries`) dentro do
-  `EditionDocTemplate.build()` override — ver comentário no código, é
-  contraintuitivo (`multiBuild()` já limpou `_entries` antes de chamar `build()`).
-- Se re-extrair `current_data.json` do HTML, rode os 3 scripts de figura de
-  novo antes do `build_edition_v2.py` (os PNGs não são gerados automaticamente
-  por ele).
+- O sumário usa `doc.multiBuild()`; não trocar por `doc.build()`.
+- Cabeçalho par/ímpar lê `toc._lastEntries` (ver comentário no código).
+- O texto fixo do painel é trocado por correspondência exata: se mudar o painel de origem,
+  `build_painel.py` para e diz qual trecho não encontrou.

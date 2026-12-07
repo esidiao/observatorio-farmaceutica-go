@@ -130,7 +130,8 @@ def fig_concentracao():
     fig, axes = plt.subplots(1, 2)
     ax = axes[0]
     vals = [c['goiania'], 100 - c['goiania']]
-    labels = ['Goiânia', 'Demais 74\nmunicípios']
+    outros = json.load(open('numeros_2025.json', encoding='utf-8'))['goias']['municipios_presencial'] - 1
+    labels = ['Goiânia', f'Demais {outros}\nmunicípios']
     bars = ax.bar(labels, vals, color=[GOLD, NAVY], width=0.56, zorder=3)
     for b, v in zip(bars, vals):
         ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5, f'{v:.1f}%', ha='center',
@@ -187,7 +188,7 @@ def fig_docente_infra():
         ax.text(b.get_width() + 1.5, b.get_y() + b.get_height() / 2, f'{v:.1f}%', va='center', fontsize=9)
     ax.set_xlim(0, 108)
     style_ax(ax, grid_axis='x')
-    ax.set_title('Corpo docente (% dos cursos avaliados)', fontsize=9.3, color=MUTE, loc='left')
+    ax.set_title('Corpo docente (% nos cursos avaliados)', fontsize=9.3, color=MUTE, loc='left')
 
     ax2 = axes[1]
     labels2 = [l.replace('Organização didático-pedagógica', 'Organização\ndidático-pedagógica')
@@ -206,8 +207,11 @@ def fig_docente_infra():
 # 7. Perfil discente (bar)
 def fig_perfil_discente():
     p = D['perfil_discente']
-    labels = [l.replace('Negros/pardos/indígenas', 'Negros, pardos\nou indígenas')
-                .replace('Financiamento (FIES/PROUNI)', 'Financiamento\n(FIES/PROUNI)') for l in p['labels']]
+    curtos = {'Mulheres (ingressantes)': 'Mulheres\n(ingressantes)',
+              'Pretos, pardos ou indígenas': 'Pretos, pardos\nou indígenas',
+              'FIES/PROUNI (ingressantes)': 'FIES/PROUNI\n(ingressantes)',
+              'Vagas no noturno': 'Vagas no\nnoturno'}
+    labels = [curtos[l] for l in p['labels']]
     vals = p['valores']
     fig, ax = plt.subplots()
     bars = ax.bar(labels, vals, color=[NAVY, GOLD, '#6E8CA0', '#D9B36C'], width=0.56, zorder=3)
@@ -253,7 +257,7 @@ def fig_regioes_saude():
     fig, ax = plt.subplots()
     bars = ax.barh(list(reversed(names)), list(reversed(vals)), color=list(reversed(colors)), height=0.62, zorder=3)
     for b, v in zip(bars, reversed(vals)):
-        lab = f'{v:,}'.replace(',', '.') if v > 0 else 'sem oferta'
+        lab = f'{v:,}'.replace(',', '.') if v > 0 else 'sem curso presencial'
         ax.text(b.get_width() + max(vals) * 0.012, b.get_y() + b.get_height() / 2, lab,
                  va='center', fontsize=8, color=INK if v > 0 else MUTE)
     ax.set_xlim(0, max(vals) * 1.16)
@@ -270,10 +274,10 @@ def fig_densidade_uf():
     fig, ax = plt.subplots()
     bars = ax.bar(labels, vals, color=colors, width=0.66, zorder=3)
     ax.axhline(d['media'], color=MUTE, linewidth=1.1, linestyle='--', zorder=2)
-    ax.text(len(labels) - 1, d['media'] + 6, f"Média BR: {d['media']:.1f}", ha='right', fontsize=8.5, color=MUTE)
+    ax.text(len(labels) - 1, d['media'] + 6, f"Brasil: {d['media']:.1f}".replace('.', ','), ha='right', fontsize=8.5, color=MUTE)
     style_ax(ax, grid_axis='y')
     ax.tick_params(axis='x', labelsize=7.6, rotation=0)
-    ax.set_ylabel('Vagas / 100 mil hab.', fontsize=9, color=MUTE)
+    ax.set_ylabel('Vagas ativas / 100 mil hab.', fontsize=9, color=MUTE)
     savefig(fig, 'densidade_uf', 6.6, 2.9)
 
 fig_modalidade()
