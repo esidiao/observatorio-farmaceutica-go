@@ -23,7 +23,7 @@ Regras (2025 em diante, quando existe TP_SITUACAO):
 
 Os indices (ICT, IAF, ICON, HHI) usam as formulas do Observatorio Nacional sobre
 a oferta em atividade. As variantes saem com sufixo: _registro (conta municipios
-com qualquer registro, como o Nacional publica) e IAF_vagas.
+com qualquer registro) e IAF_participantes (regra anterior do IAF).
 """
 import argparse
 import json
@@ -183,19 +183,18 @@ def calcular(censo_dir, ano, local_oferta=None):
         d["IDD"] = round(ponderada(g, "idd"), 3) if ponderada(g, "idd") is not None else None
         d["CPC"] = round(ponderada(g, "cpc"), 3) if ponderada(g, "cpc") is not None else None
         # municipios: so os com oferta em atividade. "_registro" conta tambem polos de
-        # cursos em extincao (como o Observatorio Nacional publica); ate 2024 e igual.
+        # cursos em extincao; ate 2024 e igual.
         def ict_com(mun):
             return (0.5 * v_cap / v_pres + 0.5 * (1 - mun / mt)) if v_pres else None
         for sufixo, mun in (("", mun_at), ("_registro", mun_reg)):
             d["ICT" + sufixo] = round(ict_com(mun), 4) if v_pres else None
             d["ICON" + sufixo] = (round(mun_fp[uf] / mun, 1)
                                   if mun and mun_fp.get(uf) is not None else None)
-        # IAF: o publicado usa participantes do ENADE como "vagas avaliadas";
-        # IAF_vagas usa as vagas dos cursos que tem resultado no ENADE 2023.
-        for nome, numer, mun in (("IAF", participantes.get(uf), mun_at),
-                                 ("IAF_registro", participantes.get(uf), mun_reg),
-                                 ("IAF_vagas", v_aval, mun_at)):
-            ict = ict_com(mun)
+        # IAF: "vagas avaliadas" = vagas presenciais em atividade dos cursos com
+        # Conceito Enade. IAF_participantes e a regra anterior (concluintes que fizeram
+        # o exame no lugar das vagas), mantida para reproduzir 2024 e para comparacao.
+        for nome, numer in (("IAF", v_aval), ("IAF_participantes", participantes.get(uf))):
+            ict = ict_com(mun_at)
             if ict is None or d["CC"] is None or numer is None:
                 d[nome] = None
             else:
@@ -205,7 +204,7 @@ def calcular(censo_dir, ano, local_oferta=None):
     ranking = {}
     for campo, maior in (("vagas_por_100k", True), ("ICT", False), ("IAF", True), ("ICON", True),
                          ("CC", True), ("IDD", True), ("CPC", True), ("ICT_registro", False),
-                         ("ICON_registro", True), ("IAF_registro", True), ("IAF_vagas", True)):
+                         ("ICON_registro", True), ("IAF_participantes", True)):
         valores = {u: d[campo] for u, d in ufs.items() if d[campo] is not None}
         ranking[campo] = {"go": ufs["GO"][campo], "posicao": posicao(valores, "GO", maior),
                           "n": len(valores), "mediana": round(float(np.median(list(valores.values()))), 4)}

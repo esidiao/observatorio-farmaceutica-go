@@ -353,7 +353,7 @@
    "interp": "Goiás ocupa a 15ª posição (de 27 UFs). Goiânia concentra 53,6% das vagas presenciais.",
    "faixas": "Mediana nacional: 0,681 · Goiás: 15º de 27 UFs",
    "metodologia": "Índice padronizado do Observatório Nacional da Formação Farmacêutica — ver Cap. 2 (Metodologia) do livro nacional.",
-   "limitacoes": "Conta só os 34 municípios com oferta ativa. O Observatório Nacional publica 0,620, contando 73 municípios com qualquer registro, inclusive polos de cursos em extinção."
+   "limitacoes": "Conta só os 34 municípios com oferta ativa. Contando os 73 com qualquer registro, inclusive polos de cursos em extinção, seria 0,620."
   },
   {
    "id": "iir",
@@ -449,15 +449,15 @@
   {
    "id": "iaf",
    "nome": "Adequação Formativa (IAF)",
-   "valor": 26.1,
+   "valor": 49.3,
    "escala": "0–100 (maior é melhor)",
    "cor": "alto",
-   "formula": "IAF = 100 × média(qualidade, parcela avaliada, 1 − ICT) (Censo INEP 2025 + ENADE 2023).",
-   "valor_txt": "26,1",
-   "interp": "Goiás ocupa a 18ª posição (de 27 UFs), abaixo da mediana nacional (29,1).",
-   "faixas": "Mediana nacional: 29,1 · Goiás: 18º de 27 UFs",
+   "formula": "IAF = 100 × média(qualidade, parcela de vagas avaliadas, 1 − ICT) (Censo INEP 2025 + ENADE 2023).",
+   "valor_txt": "49,3",
+   "interp": "Goiás ocupa a 15ª posição (de 27 UFs), um pouco abaixo da mediana nacional (51,2).",
+   "faixas": "Mediana nacional: 51,2 · Goiás: 15º de 27 UFs",
    "metodologia": "Índice padronizado do Observatório Nacional da Formação Farmacêutica — ver Cap. 2 do livro nacional.",
-   "limitacoes": "A 'parcela avaliada' segue o Observatório Nacional: concluintes participantes do ENADE ÷ vagas presenciais. Com as vagas dos cursos avaliados, o IAF seria 49,3 (15º; mediana 51,2). Publicado nacionalmente: 28,7."
+   "limitacoes": "Vagas avaliadas: vagas presenciais ativas dos cursos com Conceito Enade em 2023. A edição anterior usava o número de concluintes que fizeram o exame; por aquela regra, o valor de 2025 seria 26,1. Não é comparável ao 30,0 publicado antes."
   },
   {
    "id": "icon",
@@ -470,7 +470,7 @@
    "interp": "Goiás ocupa a 16ª posição (de 27 UFs): 209 municípios com Farmácia Popular para 34 com oferta ativa, razão abaixo da mediana nacional.",
    "faixas": "Mediana nacional: 6,8 · Goiás: 16º de 27 UFs",
    "metodologia": "Municípios com Farmácia Popular (out/2026) ÷ municípios com oferta ativa (Censo INEP 2025).",
-   "limitacoes": "O indicador sobe quando a oferta encolhe. O Observatório Nacional publica 2,9, contando municípios com qualquer registro de curso."
+   "limitacoes": "O indicador sobe quando a oferta encolhe. Contando municípios com qualquer registro de curso, seria 2,9."
   },
   {
    "id": "hhi",

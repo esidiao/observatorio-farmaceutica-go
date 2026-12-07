@@ -34,8 +34,8 @@ Estes números saem da fórmula usada, e a fórmula não diz o que o texto dizia
    o mesmo vale para os "57,7% do total" do Quadro 5.1 e os "15,3%" da maior instituição.
 7. **Perfil discente** atribuído ao questionário do ENADE: os quatro percentuais vêm do Censo.
 8. **"Mediana regional"** na Figura 10.0: os valores são a densidade agregada de cada região.
-9. **IAF** (Observatório Nacional): usa os mesmos participantes do ENADE como "vagas avaliadas".
-   Com as vagas dos cursos avaliados, o IAF de Goiás em 2024 seria 53.7 (não 30,0).
+9. **IAF**: usava os mesmos participantes do ENADE como "vagas avaliadas".
+   Com as vagas dos cursos avaliados, o IAF de Goiás em 2024 é 53,7 (não 30,0).
 10. **Conceito ENADE 2,48** (Goiás) não se reproduz pela planilha do CPC (ENADE contínuo ponderado:
     1.97); vem de `etl/qualidade_uf.csv` do observatório nacional e foi mantido.
 11. A **planilha Excel** baixada pelo painel ainda trazia os números da edição e-MEC (19.589 vagas).

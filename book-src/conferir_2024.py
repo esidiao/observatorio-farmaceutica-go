@@ -91,10 +91,10 @@ for nome, r in PUB["regioes_saude"]["por_regiao"].items():
              sum(m["matriculas"] for m in muns)])
 
 confere("Posições [densidade, ICT, IAF, ICON, CC]", [13, 15, 18, 8, 17],
-        [R[k]["posicao"] for k in ("vagas_por_100k", "ICT", "IAF", "ICON", "CC")])
-confere("ICT / IAF / ICON de Goiás", [0.586, 30.0, 2.7], [U["GO"][k] for k in ("ICT", "IAF", "ICON")])
+        [R[k]["posicao"] for k in ("vagas_por_100k", "ICT", "IAF_participantes", "ICON", "CC")])
+confere("ICT / IAF / ICON de Goiás", [0.586, 30.0, 2.7], [U["GO"][k] for k in ("ICT", "IAF_participantes", "ICON")])
 confere("Medianas ICT / IAF / ICON", [0.548, 33.3, 1.9],
-        [round(R["ICT"]["mediana"], 3), R["IAF"]["mediana"], R["ICON"]["mediana"]])
+        [round(R["ICT"]["mediana"], 3), R["IAF_participantes"]["mediana"], R["ICON"]["mediana"]])
 confere("Farmácia Popular (municípios GO)", 205, G["municipios_fp"])
 confere("Brasil: % EaD das vagas", 68.8, BR["pct_ead"])
 confere("Brasil: taxa de conclusão", 10.6, BR["taxa_conclusao"])
@@ -147,8 +147,8 @@ linhas += [
     "   o mesmo vale para os \"57,7% do total\" do Quadro 5.1 e os \"15,3%\" da maior instituição.",
     "7. **Perfil discente** atribuído ao questionário do ENADE: os quatro percentuais vêm do Censo.",
     "8. **\"Mediana regional\"** na Figura 10.0: os valores são a densidade agregada de cada região.",
-    "9. **IAF** (Observatório Nacional): usa os mesmos participantes do ENADE como \"vagas avaliadas\".",
-    f"   Com as vagas dos cursos avaliados, o IAF de Goiás em 2024 seria {U['GO']['IAF_vagas']} (não 30,0).",
+    "9. **IAF**: usava os mesmos participantes do ENADE como \"vagas avaliadas\".",
+    f"   Com as vagas dos cursos avaliados, o IAF de Goiás em 2024 é {str(U['GO']['IAF']).replace('.', ',')} (não 30,0).",
     "10. **Conceito ENADE 2,48** (Goiás) não se reproduz pela planilha do CPC (ENADE contínuo ponderado:",
     f"    {G['enade_continuo_ponderado']}); vem de `etl/qualidade_uf.csv` do observatório nacional e foi mantido.",
     "11. A **planilha Excel** baixada pelo painel ainda trazia os números da edição e-MEC (19.589 vagas).",

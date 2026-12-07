@@ -157,9 +157,8 @@
    "ICON": 2.7,
    "ICT_registro": 0.6364,
    "ICON_registro": 0.5,
-   "IAF": 7.7,
-   "IAF_registro": 17.6,
-   "IAF_vagas": 32.6
+   "IAF": 32.6,
+   "IAF_participantes": 7.7
   },
   "AL": {
    "vagas_presencial": 1517,
@@ -184,9 +183,8 @@
    "ICON": 14.0,
    "ICT_registro": 0.7631,
    "ICON_registro": 3.2,
-   "IAF": 22.7,
-   "IAF_registro": 26.0,
-   "IAF_vagas": 39.8
+   "IAF": 39.8,
+   "IAF_participantes": 22.7
   },
   "AM": {
    "vagas_presencial": 3651,
@@ -211,9 +209,8 @@
    "ICON": 2.0,
    "ICT_registro": 0.6452,
    "ICON_registro": 0.3,
-   "IAF": 16.1,
-   "IAF_registro": 25.2,
-   "IAF_vagas": 37.4
+   "IAF": 37.4,
+   "IAF_participantes": 16.1
   },
   "AP": {
    "vagas_presencial": 720,
@@ -238,9 +235,8 @@
    "ICON": 2.0,
    "ICT_registro": 0.7812,
    "ICON_registro": 0.6,
-   "IAF": 22.0,
-   "IAF_registro": 27.2,
-   "IAF_vagas": 28.9
+   "IAF": 28.9,
+   "IAF_participantes": 22.0
   },
   "BA": {
    "vagas_presencial": 6792,
@@ -265,9 +261,8 @@
    "ICON": 8.6,
    "ICT_registro": 0.5399,
    "ICON_registro": 2.3,
-   "IAF": 33.3,
-   "IAF_registro": 37.6,
-   "IAF_vagas": 56.5
+   "IAF": 56.5,
+   "IAF_participantes": 33.3
   },
   "CE": {
    "vagas_presencial": 6155,
@@ -292,9 +287,8 @@
    "ICON": 6.8,
    "ICT_registro": 0.5491,
    "ICON_registro": 1.8,
-   "IAF": 27.8,
-   "IAF_registro": 34.3,
-   "IAF_vagas": 53.0
+   "IAF": 53.0,
+   "IAF_participantes": 27.8
   },
   "DF": {
    "vagas_presencial": 4488,
@@ -319,9 +313,8 @@
    "ICON": 1.0,
    "ICT_registro": 0.5,
    "ICON_registro": 1.0,
-   "IAF": 39.0,
-   "IAF_registro": 39.0,
-   "IAF_vagas": 59.5
+   "IAF": 59.5,
+   "IAF_participantes": 39.0
   },
   "ES": {
    "vagas_presencial": 2060,
@@ -346,9 +339,8 @@
    "ICON": 5.5,
    "ICT_registro": 0.389,
    "ICON_registro": 1.8,
-   "IAF": 47.5,
-   "IAF_registro": 53.5,
-   "IAF_vagas": 70.9
+   "IAF": 70.9,
+   "IAF_participantes": 47.5
   },
   "GO": {
    "vagas_presencial": 7461,
@@ -373,9 +365,8 @@
    "ICON": 6.1,
    "ICT_registro": 0.6195,
    "ICON_registro": 2.9,
-   "IAF": 26.1,
-   "IAF_registro": 28.7,
-   "IAF_vagas": 49.3
+   "IAF": 49.3,
+   "IAF_participantes": 26.1
   },
   "MA": {
    "vagas_presencial": 4242,
@@ -400,9 +391,8 @@
    "ICON": 6.8,
    "ICT_registro": 0.6381,
    "ICON_registro": 1.5,
-   "IAF": 19.9,
-   "IAF_registro": 25.0,
-   "IAF_vagas": 40.0
+   "IAF": 40.0,
+   "IAF_participantes": 19.9
   },
   "MG": {
    "vagas_presencial": 7329,
@@ -427,9 +417,8 @@
    "ICON": 12.2,
    "ICT_registro": 0.4618,
    "ICON_registro": 3.0,
-   "IAF": 43.3,
-   "IAF_registro": 47.1,
-   "IAF_vagas": 62.0
+   "IAF": 62.0,
+   "IAF_participantes": 43.3
   },
   "MS": {
    "vagas_presencial": 1175,
@@ -454,9 +443,8 @@
    "ICON": 7.5,
    "ICT_registro": 0.647,
    "ICON_registro": 1.4,
-   "IAF": 20.9,
-   "IAF_registro": 28.2,
-   "IAF_vagas": 51.2
+   "IAF": 51.2,
+   "IAF_participantes": 20.9
   },
   "MT": {
    "vagas_presencial": 1611,
@@ -481,9 +469,8 @@
    "ICON": 3.9,
    "ICT_registro": 0.4176,
    "ICON_registro": 1.6,
-   "IAF": 30.2,
-   "IAF_registro": 33.8,
-   "IAF_vagas": 51.6
+   "IAF": 51.6,
+   "IAF_participantes": 30.2
   },
   "PA": {
    "vagas_presencial": 5425,
@@ -508,9 +495,8 @@
    "ICON": 3.4,
    "ICT_registro": 0.3772,
    "ICON_registro": 0.9,
-   "IAF": 27.6,
-   "IAF_registro": 35.5,
-   "IAF_vagas": 42.3
+   "IAF": 42.3,
+   "IAF_participantes": 27.6
   },
   "PB": {
    "vagas_presencial": 2444,
@@ -535,9 +521,8 @@
    "ICON": 16.5,
    "ICT_registro": 0.6253,
    "ICON_registro": 5.4,
-   "IAF": 34.1,
-   "IAF_registro": 36.0,
-   "IAF_vagas": 54.0
+   "IAF": 54.0,
+   "IAF_participantes": 34.1
   },
   "PE": {
    "vagas_presencial": 9110,
@@ -562,9 +547,8 @@
    "ICON": 8.6,
    "ICT_registro": 0.5074,
    "ICON_registro": 2.0,
-   "IAF": 26.1,
-   "IAF_registro": 31.4,
-   "IAF_vagas": 47.2
+   "IAF": 47.2,
+   "IAF_participantes": 26.1
   },
   "PI": {
    "vagas_presencial": 2086,
@@ -589,9 +573,8 @@
    "ICON": 15.8,
    "ICT_registro": 0.81,
    "ICON_registro": 3.8,
-   "IAF": 20.0,
-   "IAF_registro": 22.1,
-   "IAF_vagas": 38.1
+   "IAF": 38.1,
+   "IAF_participantes": 20.0
   },
   "PR": {
    "vagas_presencial": 4716,
@@ -616,9 +599,8 @@
    "ICON": 7.0,
    "ICT_registro": 0.41,
    "ICON_registro": 1.8,
-   "IAF": 49.6,
-   "IAF_registro": 55.7,
-   "IAF_vagas": 59.9
+   "IAF": 59.9,
+   "IAF_participantes": 49.6
   },
   "RJ": {
    "vagas_presencial": 17703,
@@ -643,9 +625,8 @@
    "ICON": 2.4,
    "ICT_registro": 0.325,
    "ICON_registro": 1.1,
-   "IAF": 34.4,
-   "IAF_registro": 41.7,
-   "IAF_vagas": 54.5
+   "IAF": 54.5,
+   "IAF_participantes": 34.4
   },
   "RN": {
    "vagas_presencial": 1257,
@@ -670,9 +651,8 @@
    "ICON": 19.4,
    "ICT_registro": 0.7355,
    "ICON_registro": 4.2,
-   "IAF": 32.2,
-   "IAF_registro": 34.7,
-   "IAF_vagas": 54.7
+   "IAF": 54.7,
+   "IAF_participantes": 32.2
   },
   "RO": {
    "vagas_presencial": 2482,
@@ -697,9 +677,8 @@
    "ICON": 3.9,
    "ICT_registro": 0.4072,
    "ICON_registro": 1.8,
-   "IAF": 29.3,
-   "IAF_registro": 33.5,
-   "IAF_vagas": 45.7
+   "IAF": 45.7,
+   "IAF_participantes": 29.3
   },
   "RR": {
    "vagas_presencial": 872,
@@ -724,9 +703,8 @@
    "ICON": 3.0,
    "ICT_registro": 0.7,
    "ICON_registro": 0.3,
-   "IAF": 2.8,
-   "IAF_registro": 11.7,
-   "IAF_vagas": 5.7
+   "IAF": 5.7,
+   "IAF_participantes": 2.8
   },
   "RS": {
    "vagas_presencial": 3354,
@@ -751,9 +729,8 @@
    "ICON": 10.9,
    "ICT_registro": 0.4088,
    "ICON_registro": 3.2,
-   "IAF": 45.4,
-   "IAF_registro": 48.8,
-   "IAF_vagas": 67.9
+   "IAF": 67.9,
+   "IAF_participantes": 45.4
   },
   "SC": {
    "vagas_presencial": 2664,
@@ -778,9 +755,8 @@
    "ICON": 8.4,
    "ICT_registro": 0.3859,
    "ICON_registro": 3.0,
-   "IAF": 47.6,
-   "IAF_registro": 50.9,
-   "IAF_vagas": 68.7
+   "IAF": 68.7,
+   "IAF_participantes": 47.6
   },
   "SE": {
    "vagas_presencial": 1194,
@@ -805,9 +781,8 @@
    "ICON": 7.8,
    "ICT_registro": 0.7709,
    "ICON_registro": 2.0,
-   "IAF": 29.1,
-   "IAF_registro": 33.1,
-   "IAF_vagas": 39.4
+   "IAF": 39.4,
+   "IAF_participantes": 29.1
   },
   "SP": {
    "vagas_presencial": 26515,
@@ -832,9 +807,8 @@
    "ICON": 5.4,
    "ICT_registro": 0.4958,
    "ICON_registro": 2.3,
-   "IAF": 38.1,
-   "IAF_registro": 42.1,
-   "IAF_vagas": 57.5
+   "IAF": 57.5,
+   "IAF_participantes": 38.1
   },
   "TO": {
    "vagas_presencial": 880,
@@ -859,9 +833,8 @@
    "ICON": 10.7,
    "ICT_registro": 0.6782,
    "ICON_registro": 3.4,
-   "IAF": 25.8,
-   "IAF_registro": 27.4,
-   "IAF_vagas": 40.6
+   "IAF": 40.6,
+   "IAF_participantes": 25.8
   }
  },
  "ranking": {
@@ -878,10 +851,10 @@
    "mediana": 0.6814
   },
   "IAF": {
-   "go": 26.1,
-   "posicao": 18,
+   "go": 49.3,
+   "posicao": 15,
    "n": 27,
-   "mediana": 29.1
+   "mediana": 51.2
   },
   "ICON": {
    "go": 6.1,
@@ -919,17 +892,11 @@
    "n": 27,
    "mediana": 1.8
   },
-  "IAF_registro": {
-   "go": 28.7,
+  "IAF_participantes": {
+   "go": 26.1,
    "posicao": 18,
    "n": 27,
-   "mediana": 33.8
-  },
-  "IAF_vagas": {
-   "go": 49.3,
-   "posicao": 15,
-   "n": 27,
-   "mediana": 51.2
+   "mediana": 29.1
   }
  },
  "regioes_densidade": {

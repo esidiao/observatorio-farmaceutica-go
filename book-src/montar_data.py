@@ -162,9 +162,9 @@ D["indices"] = [
            formula="ICT = ½ × (vagas na capital ÷ vagas presenciais) + ½ × (1 − municípios com oferta ativa ÷ 246).",
            interp=f"Goiás ocupa a {pos('ICT')}. Goiânia concentra {d(G['goiania_pct'])}% das vagas presenciais.",
            faixas=f"Mediana nacional: {d(R['ICT']['mediana'], 3)} · Goiás: {R['ICT']['posicao']}º de 27 UFs",
-           limitacoes=f"Conta só os {G['municipios_ativos']} municípios com oferta ativa. O Observatório Nacional "
-                      f"publica {d(UGO['ICT_registro'], 3)}, contando {G['municipios_registro']} municípios com "
-                      "qualquer registro, inclusive polos de cursos em extinção."),
+           limitacoes=f"Conta só os {G['municipios_ativos']} municípios com oferta ativa. Contando os "
+                      f"{G['municipios_registro']} com qualquer registro, inclusive polos de cursos em extinção, "
+                      f"seria {d(UGO['ICT_registro'], 3)}."),
     indice("iir", valor=round(iir, 3), valor_txt=d(iir * 100) + "%", cor="crit",
            formula="IIR = municípios com oferta ativa ÷ municípios do estado",
            interp=f"{G['municipios_ativos']} de 246 municípios têm oferta ativa: {G['municipios_presencial']} com "
@@ -197,20 +197,19 @@ D["indices"] = [
                   f"{d(CNES_ATIVOS / vt, 2)}.",
            limitacoes="Absorção real depende de RAIS/CAGED (fluxo de egressos): a integrar."),
     indice("iaf", valor=UGO["IAF"], valor_txt=d(UGO["IAF"]),
-           formula=f"IAF = 100 × média(qualidade, parcela avaliada, 1 − ICT) ({CENSO} + ENADE 2023).",
-           interp=f"Goiás ocupa a {pos('IAF')}, abaixo da mediana nacional ({d(R['IAF']['mediana'])}).",
+           formula=f"IAF = 100 × média(qualidade, parcela de vagas avaliadas, 1 − ICT) ({CENSO} + ENADE 2023).",
+           interp=f"Goiás ocupa a {pos('IAF')}, um pouco abaixo da mediana nacional ({d(R['IAF']['mediana'])}).",
            faixas=f"Mediana nacional: {d(R['IAF']['mediana'])} · Goiás: {R['IAF']['posicao']}º de 27 UFs",
-           limitacoes="A 'parcela avaliada' segue o Observatório Nacional: concluintes participantes do ENADE ÷ "
-                      f"vagas presenciais. Com as vagas dos cursos avaliados, o IAF seria {d(UGO['IAF_vagas'])} "
-                      f"({R['IAF_vagas']['posicao']}º; mediana {d(R['IAF_vagas']['mediana'])}). Publicado "
-                      f"nacionalmente: {d(UGO['IAF_registro'])}."),
+           limitacoes="Vagas avaliadas: vagas presenciais ativas dos cursos com Conceito Enade em 2023. A edição "
+                      "anterior usava o número de concluintes que fizeram o exame; por aquela regra, o valor de 2025 "
+                      f"seria {d(UGO['IAF_participantes'])}. Não é comparável ao 30,0 publicado antes."),
     indice("icon", valor=UGO["ICON"], valor_txt=d(UGO["ICON"]), cor="medio",
            interp=f"Goiás ocupa a {pos('ICON')}: {G['municipios_fp']} municípios com Farmácia Popular para "
                   f"{G['municipios_ativos']} com oferta ativa, razão abaixo da mediana nacional.",
            faixas=f"Mediana nacional: {d(R['ICON']['mediana'])} · Goiás: {R['ICON']['posicao']}º de 27 UFs",
            metodologia=f"Municípios com Farmácia Popular (out/2026) ÷ municípios com oferta ativa ({CENSO}).",
-           limitacoes=f"O indicador sobe quando a oferta encolhe. O Observatório Nacional publica "
-                      f"{d(UGO['ICON_registro'])}, contando municípios com qualquer registro de curso."),
+           limitacoes=f"O indicador sobe quando a oferta encolhe. Contando municípios com qualquer registro "
+                      f"de curso, seria {d(UGO['ICON_registro'])}."),
     indice("hhi", valor=round(G["HHI"], 3), valor_txt=d(G["HHI"], 3),
            formula=f"HHI = soma dos quadrados das parcelas das IES nas vagas presenciais ativas ({CENSO})",
            interp=f"Mercado pulverizado: {G['ies_com_vaga']} IES com vagas, sob {G['mantenedoras']} mantenedoras, "

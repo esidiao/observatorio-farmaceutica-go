@@ -273,11 +273,11 @@ def planilha():
     aba("Qualidade_GOxBR", [["Indicador (ciclo 2023)", "Goiás", "Brasil"]] +
         [list(x) for x in zip(D["qualidade"]["labels"], D["qualidade"]["go"], D["qualidade"]["br"])], [24, 10, 10])
     aba("UFs", [["UF", "Vagas ativas", "Presenciais", "Semipresenciais", "População", "Vagas/100 mil", "ICT", "IAF",
-                 "ICON", "ICT (qualquer registro)", "ICON (qualquer registro)", "IAF (qualquer registro)",
-                 "IAF (vagas avaliadas)"]] +
+                 "ICON", "ICT (qualquer registro)", "ICON (qualquer registro)",
+                 "IAF (regra anterior: participantes)"]] +
         [[u, x["vagas_total"], x["vagas_presencial"], x["vagas_semipresencial"], x["populacao"], x["vagas_por_100k"],
-          x["ICT"], x["IAF"], x["ICON"], x["ICT_registro"], x["ICON_registro"], x["IAF_registro"], x["IAF_vagas"]] for u, x in U.items()],
-        [6, 13, 12, 15, 12, 14, 8, 8, 8, 23, 24, 23, 21])
+          x["ICT"], x["IAF"], x["ICON"], x["ICT_registro"], x["ICON_registro"], x["IAF_participantes"]] for u, x in U.items()],
+        [6, 13, 12, 15, 12, 14, 8, 8, 8, 23, 24, 34])
     aba("Concentracao", [["Métrica (vagas presenciais ativas)", "Valor"], ["HHI (0–10.000)", D["concentracao"]["hhi"]],
         ["CR2 (%)", D["concentracao"]["cr2"]], ["CR10 (%)", D["concentracao"]["cr10"]],
         ["Goiânia (%)", D["concentracao"]["goiania"]]], [36, 10])
