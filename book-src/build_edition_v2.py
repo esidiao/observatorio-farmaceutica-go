@@ -49,10 +49,10 @@ part_desc_style = ParagraphStyle('PartDesc', fontName='Helvetica-Oblique', fontS
 chap_num_style = ParagraphStyle('ChapNum', fontName='Helvetica-Bold', fontSize=10.5, textColor=GOLD, spaceBefore=4, spaceAfter=2)
 chap_title_style = ParagraphStyle('ChapTitle', fontName='Helvetica-Bold', fontSize=15.5, leading=19, textColor=NAVY, spaceBefore=2, spaceAfter=4)
 chap_toc_style = ParagraphStyle('ChapTOC', parent=chap_title_style, fontSize=15.5)
-h2_style = ParagraphStyle('H2', fontName='Helvetica-Bold', fontSize=11.5, leading=14, textColor=NAVY, spaceBefore=13, spaceAfter=6)
+h2_style = ParagraphStyle('H2', fontName='Helvetica-Bold', fontSize=11.5, leading=14, textColor=NAVY, spaceBefore=13, spaceAfter=6, keepWithNext=1)
 body_style = ParagraphStyle('Body', fontName='Georgia', fontSize=9.3, leading=14.2, textColor=INK, spaceAfter=7, alignment=4, firstLineIndent=10)
 bullet_style = ParagraphStyle('Bullet', parent=body_style, leftIndent=14, firstLineIndent=0, spaceAfter=6)
-tabletitle_style = ParagraphStyle('TableTitle', fontName='Helvetica-Bold', fontSize=9.5, textColor=NAVY, spaceBefore=9, spaceAfter=5)
+tabletitle_style = ParagraphStyle('TableTitle', fontName='Helvetica-Bold', fontSize=9.5, leading=12.5, textColor=NAVY, spaceBefore=9, spaceAfter=5, keepWithNext=1)
 tabletitle_toc_style = ParagraphStyle('FigTOC', parent=tabletitle_style, fontSize=9.5)
 note_style = ParagraphStyle('Note', fontName='Helvetica-Oblique', fontSize=7.3, leading=9.6, textColor=MUTE, spaceBefore=4, spaceAfter=8)
 cell_style = ParagraphStyle('Cell', fontName='Helvetica', fontSize=7.2, leading=9.1, textColor=INK)
@@ -95,7 +95,7 @@ def add_figure(path, caption, width_mm):
     story.append(KeepTogether([img, Paragraph(caption, caption_style)]))
 
 
-def add_table(title, rows, note, ncols_first_pct=0.32):
+def add_table(title, rows, note, widths=None, ncols_first_pct=0.32):
     if title:
         story.append(Paragraph(title, tabletitle_style))
     header = rows[0]
@@ -106,6 +106,9 @@ def add_table(title, rows, note, ncols_first_pct=0.32):
     first_w = CONTENT_W * ncols_first_pct
     rest_w = (CONTENT_W - first_w) / (ncols - 1)
     col_widths = [first_w] + [rest_w] * (ncols - 1)
+    if widths:
+        assert len(widths) == ncols and abs(sum(widths) - 1) < 1e-6, (title, widths)
+        col_widths = [CONTENT_W * w for w in widths]
     t = Table(data, colWidths=col_widths, repeatRows=1)
     t.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), NAVY),
@@ -143,7 +146,8 @@ story.append(Spacer(1, 22 * mm))
 story.append(Paragraph('Farm. Dr. Edson Sidião de Souza Júnior', author_style))
 story.append(Paragraph('Grupo Técnico de Ensino — Conselho Regional de Farmácia do Estado de Goiás (CRF-GO)', meta_style))
 story.append(Spacer(1, 30 * mm))
-story.append(Paragraph('Edição revisada · Censo da Educação Superior 2024', meta_style))
+story.append(Paragraph('Edição Censo da Educação Superior 2025', meta_style))
+story.append(Paragraph('Microdados publicados pelo INEP em 26/11/2026 · processados em 07/12/2026', meta_style))
 story.append(Paragraph('Goiânia, Goiás — 2026', meta_style))
 story.append(PageBreak())
 
@@ -158,7 +162,7 @@ story.append(Spacer(1, 8))
 story.append(Paragraph('Permitida a reprodução para fins educacionais e de pesquisa, mediante citação da fonte. Vedado o uso comercial sem autorização expressa do autor e do CRF-GO.', ficha_style))
 story.append(Spacer(1, 10))
 story.append(Paragraph('Forma recomendada de citação:', label_style))
-story.append(Paragraph('SOUZA JÚNIOR, Edson Sidião de. <i>Formação Farmacêutica em Goiás: diagnóstico situacional, evidências e proposições para a nova Diretriz Curricular Nacional</i>. Goiânia: CRF-GO, 2026.', ficha_style))
+story.append(Paragraph('SOUZA JÚNIOR, Edson Sidião de. <i>Formação Farmacêutica em Goiás: diagnóstico situacional, evidências e proposições para a nova Diretriz Curricular Nacional</i>. Edição Censo da Educação Superior 2025. Goiânia: CRF-GO, 2026.', ficha_style))
 story.append(PageBreak())
 
 # ============================================================ 3. FICHA CATALOGRÁFICA
@@ -168,7 +172,7 @@ story.append(HRFlowable(width='100%', thickness=0.8, color=LINE, spaceAfter=10))
 ficha_rows = [
     ('Autor', 'Souza Júnior, Edson Sidião de'),
     ('Título', 'Formação Farmacêutica em Goiás : diagnóstico situacional, evidências e proposições para a nova Diretriz Curricular Nacional'),
-    ('Edição', 'Edição revisada (base Censo da Educação Superior 2024)'),
+    ('Edição', 'Atualização com o Censo da Educação Superior 2025'),
     ('Local', 'Goiânia, GO'),
     ('Editora/Instituição', 'Conselho Regional de Farmácia do Estado de Goiás (CRF-GO)'),
     ('Ano', '2026'),
@@ -202,6 +206,7 @@ exp_rows = [
     ('Revisão técnica', '[a designar]'),
     ('Revisão linguística', '[a designar]'),
     ('Projeto gráfico e diagramação', 'Reedição editorial 2026'),
+    ('Dados do Censo', 'Microdados 2025 publicados em 26/11/2026; processados em 07/12/2026'),
     ('Produção de gráficos, mapas e infográficos', 'Elaboração própria a partir das fontes citadas'),
     ('Fontes de dados', 'INEP, IBGE, e-MEC, SES-GO, CFF, CRF-GO e Observatório Nacional da Formação Farmacêutica (ver Referências)'),
     ('Contato do autor', '(62) 99804-4822 · sidiao@i9educar.com'),
@@ -297,8 +302,8 @@ for block in book_content.B:
     elif kind == 'stat4':
         add_stat4(block[1])
     elif kind == 'table':
-        _, ttitle, rows, note = block
-        add_table(ttitle, rows, note)
+        _, ttitle, rows, note, widths = block
+        add_table(ttitle, rows, note, widths)
     elif kind == 'figure':
         _, path, caption, width_mm = block
         add_figure(path, caption, width_mm)
@@ -308,7 +313,7 @@ story.append(PageBreak())
 story.append(Bookmark('Colofão', 'bm-colofao', 0))
 story.append(Spacer(1, 70 * mm))
 colofao_style = ParagraphStyle('Colofao', fontName='Helvetica', fontSize=8.6, leading=13.5, textColor=MUTE, alignment=TA_CENTER)
-story.append(Paragraph('Esta edição foi produzida em formato 17 × 24 cm,<br/>tipografia Georgia (corpo) e Helvetica (títulos e tabelas),<br/>a partir de dados do Censo da Educação Superior 2024/INEP<br/>e do Observatório Nacional da Formação Farmacêutica.', colofao_style))
+story.append(Paragraph('Esta edição foi produzida em formato 17 × 24 cm,<br/>tipografia Georgia (corpo) e Helvetica (títulos e tabelas),<br/>a partir de dados do Censo da Educação Superior 2025/INEP<br/>e do Observatório Nacional da Formação Farmacêutica.', colofao_style))
 story.append(Spacer(1, 10))
 story.append(Paragraph('Goiânia, GO — 2026', colofao_style))
 
@@ -382,9 +387,21 @@ def header_footer(canvas, doc):
 
 doc = EditionDocTemplate('edition_body_17x24.pdf', pagesize=PAGE,
                           leftMargin=LM, rightMargin=RM, topMargin=TM, bottomMargin=BM,
-                          title='Formação Farmacêutica em Goiás — Edição Revisada',
+                          title='Formação Farmacêutica em Goiás — Edição Censo 2025',
                           author='Edson Sidião de Souza Júnior',
                           subject='Formação farmacêutica em Goiás — diagnóstico situacional, evidências e proposições',
                           creator='CRF-GO / GT de Ensino')
 doc.multiBuild(story, onFirstPage=header_footer, onLaterPages=header_footer)
 print('wrote edition_body_17x24.pdf')
+
+# Capa institucional (pagina 1 de book_with_cover_logo.pdf, preservada) + miolo
+from pypdf import PdfReader, PdfWriter
+w = PdfWriter()
+w.add_page(PdfReader('book_with_cover_logo.pdf').pages[0])
+corpo = PdfReader('edition_body_17x24.pdf')
+w.append(corpo, import_outline=True)
+w.add_metadata({'/Title': 'Formação Farmacêutica em Goiás — Edição Censo 2025',
+                '/Author': 'Edson Sidião de Souza Júnior', '/Creator': 'CRF-GO / GT de Ensino'})
+with open('../CRF-GO_Livro_Formacao_Farmaceutica_GO.pdf', 'wb') as f:
+    w.write(f)
+print('wrote ../CRF-GO_Livro_Formacao_Farmaceutica_GO.pdf', len(w.pages), 'paginas')

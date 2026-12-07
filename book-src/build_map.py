@@ -28,31 +28,26 @@ def polys_from_geom(geom):
 fig, ax = plt.subplots(figsize=(6.4, 6.9))
 patches_desert = []
 patches_oferta = []
-vagas_max = max((v['vagas'] for v in mun.values()), default=1) or 1
-
-patches_ativo_sem_vaga = []
+patches_oferta, patches_polo, patches_extincao = [], [], []
 for feat in geo['features']:
     code = str(feat['properties']['id'])
     rings = polys_from_geom(feat['geometry'])
     info = mun.get(code)
     for ring in rings:
-        xy = [(pt[0], pt[1]) for pt in ring]
-        p = MplPolygon(xy, closed=True)
+        p = MplPolygon([(pt[0], pt[1]) for pt in ring], closed=True)
         if info is None:
             patches_desert.append(p)
-        elif info.get('vagas', 0) > 0:
+        elif info['vagas'] > 0:
             patches_oferta.append((p, info['vagas']))
+        elif info['ativo']:
+            patches_polo.append(p)
         else:
-            patches_ativo_sem_vaga.append(p)
+            patches_extincao.append(p)
 
-# desert municipalities (flat color)
-pc_desert = PatchCollection(patches_desert, facecolor=DESERT, edgecolor='white', linewidth=0.35, zorder=1)
-ax.add_collection(pc_desert)
-
-# municipalities with active course/matrícula but no NEW vaga authorized this cycle
-ATIVO_SEM_VAGA = '#B7C4A8'
-pc_ativo = PatchCollection(patches_ativo_sem_vaga, facecolor=ATIVO_SEM_VAGA, edgecolor='white', linewidth=0.35, zorder=1.5)
-ax.add_collection(pc_ativo)
+POLO, EXTINCAO = '#7FA392', '#C9A9A6'
+ax.add_collection(PatchCollection(patches_desert, facecolor=DESERT, edgecolor='white', linewidth=0.35, zorder=1))
+ax.add_collection(PatchCollection(patches_extincao, facecolor=EXTINCAO, edgecolor='white', linewidth=0.35, zorder=1.3))
+ax.add_collection(PatchCollection(patches_polo, facecolor=POLO, edgecolor='white', linewidth=0.35, zorder=1.5))
 
 # municipalities with oferta, shaded by discrete vagas bins (clearer than a continuous ramp)
 BIN_COLORS = ['#E9CE9C', '#D3A94F', GOLD, '#8C6420', NAVY]
@@ -80,16 +75,18 @@ ax.axis('off')
 
 # legend
 from matplotlib.patches import Patch as LegPatch
+G = json.load(open('numeros_2025.json', encoding='utf-8'))['goias']
 legend_elems = [
-    LegPatch(facecolor=DESERT, edgecolor='white', label='Sem oferta (deserto formativo) — 171 municípios'),
-    LegPatch(facecolor=ATIVO_SEM_VAGA, edgecolor='white', label='Curso/matrícula ativa, sem vaga nova no ciclo'),
-    LegPatch(facecolor='#E9CE9C', edgecolor='white', label='1–39 vagas'),
-    LegPatch(facecolor='#D3A94F', edgecolor='white', label='40–149 vagas'),
-    LegPatch(facecolor=GOLD, edgecolor='white', label='150–399 vagas'),
-    LegPatch(facecolor='#8C6420', edgecolor='white', label='400–999 vagas'),
-    LegPatch(facecolor=NAVY, edgecolor='white', label='1.000+ vagas (Goiânia)'),
+    LegPatch(facecolor=DESERT, edgecolor='white', label=f"Sem registro — {G['desertos_registro']} municípios"),
+    LegPatch(facecolor=EXTINCAO, edgecolor='white', label=f"Só oferta em extinção — {G['municipios_so_extincao']}"),
+    LegPatch(facecolor=POLO, edgecolor='white', label=f"Só polo semipresencial — {G['municipios_so_polo_ativo']}"),
+    LegPatch(facecolor='#D3A94F', edgecolor='white', label='40–149 vagas presenciais'),
+    LegPatch(facecolor=GOLD, edgecolor='white', label='150–399'),
+    LegPatch(facecolor='#8C6420', edgecolor='white', label='400–999'),
+    LegPatch(facecolor=NAVY, edgecolor='white', label='1.000+ (Goiânia)'),
 ]
-ax.legend(handles=legend_elems, loc='upper left', frameon=False, fontsize=8.0, labelcolor=INK, title='Vagas autorizadas por município', title_fontsize=8.6)
+assert all(v >= 40 for v in vals), 'ha municipio com 1-39 vagas: recolocar a faixa na legenda'
+ax.legend(handles=legend_elems, loc='upper left', frameon=False, fontsize=8.0, labelcolor=INK, title='Oferta de Farmácia por município (Censo 2025)', title_fontsize=8.6)
 
 fig.tight_layout(pad=0.3)
 fig.savefig('fig_mapa_oferta.png', dpi=300, bbox_inches='tight', pad_inches=0.05, facecolor='white')

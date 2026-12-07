@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Structured content for the revised book (pages 2-N), Censo INEP 2024 basis.
-Block types: part, chap, h2, p, li, table(+title+note), stat4, hr
+"""Conteudo do livro (paginas 2-N), edicao Censo da Educacao Superior 2025.
+Tipos de bloco: part, chap, h2, p, li, table(+titulo+nota), stat4, quote, figure.
+Os numeros vem de book_numeros.py; edite o texto aqui e os dados em dados_go.py.
 """
+from book_numeros import *  # noqa: F401,F403
+from book_numeros import P as PCT
 
 B = []
 
@@ -23,8 +26,8 @@ def LI(t):
 def STAT4(items):
     B.append(('stat4', items))
 
-def TABLE(title, rows, note=None):
-    B.append(('table', title, rows, note))
+def TABLE(title, rows, note=None, widths=None):
+    B.append(('table', title, rows, note, widths))
 
 def QUOTE(t):
     B.append(('quote', t))
@@ -38,32 +41,47 @@ P('Título: Formação Farmacêutica em Goiás — diagnóstico situacional, evi
 P('Autoria institucional: Grupo Técnico de Ensino do Conselho Regional de Farmácia do Estado de Goiás (CRF-GO).')
 P('Autor: Farmacêutico Dr. Edson Sidião de Souza Júnior — GT de Ensino do CRF-GO.')
 P('Natureza: estudo técnico-científico de base documental e quantitativa, com auditoria metodológica integrada.')
-P('Base de dados primária (edição revisada, 09/07/2026): Censo da Educação Superior 2024 e microdados ENADE/CPC 2023 (INEP/MEC), consolidados pelo Observatório Nacional da Formação Farmacêutica — extração de 27/06/2026: 67 instituições de ensino superior (IES) com curso de Farmácia em Goiás e 1.281 IES no Brasil.')
+P(f'Base de dados primária (edição Censo 2025): Censo da Educação Superior 2025 ({EXTRACAO}) e microdados ENADE/CPC 2023 (INEP/MEC): {G["ies_ativas"]} instituições de ensino superior (IES) com oferta ativa de Farmácia em Goiás ({G["ies_registro"]} com algum registro) e {BR["n_ies_ativas"]} no Brasil.')
 P('Fontes secundárias: e-MEC (situação cadastral e recorte setorial, jun/2026), IBGE, INEP, IPEA, CFF, CRF-GO, SES-GO/CIB-GO, ANS, Ministério da Saúde, SBVC/Cognatis, FIP, ACPE/AACP e literatura indexada.')
 P('Princípio metodológico: nenhum dado foi fabricado. Distinguem-se, em todo o texto, fato observado, estimativa, projeção e recomendação. Lacunas são assinaladas com o método de obtenção.')
-P('Cidade / ano: Goiânia, Goiás — 2026. Edição original fechada em 25/06/2026 (base e-MEC); revisão de 09/07/2026 substitui a base primária pelo Censo da Educação Superior 2024, unificando a metodologia com a leitura interestadual do Observatório Nacional da Formação Farmacêutica.')
+P(f'Cidade / ano: Goiânia, Goiás — 2026. Edição original fechada em 25/06/2026 (base e-MEC); revisão de 09/07/2026 (Censo da Educação Superior 2024); esta edição, de {DATA_EDICAO}, atualiza o diagnóstico para o Censo da Educação Superior 2025.')
 QUOTE('"Sob o novo marco, a Farmácia deixa de admitir oferta integralmente a distância. A questão não é a modalidade em si, mas assegurar qualidade prática verificável, núcleo clínico forte e compromisso com o SUS — no presencial e no semipresencial."')
+
+# ================= NOTA DESTA EDIÇÃO =================
+CHAP(None, 'Nota desta edição: Censo 2025')
+P(f'Esta edição substitui o Censo da Educação Superior 2024 pelo de 2025 ({EXTRACAO}). Os números da revisão de 09/07/2026 foram antes reproduzidos a partir dos microdados de 2024, com o mesmo código; aquela revisão permanece disponível, sem alteração. As alterações de texto aguardam aprovação do autor e do GT de Ensino.')
+H2('Três regras que o Censo 2025 exige')
+LI('<b>Situação do curso.</b> Vagas, cursos, instituições, municípios e polos contam só a oferta em atividade; a extinta ou em extinção é informada à parte. Estudantes são todos contados.')
+LI('<b>Semipresencial.</b> É categoria própria (Decreto nº 12.456/2025), não somada à EaD.')
+LI('<b>Comparação.</b> Vagas de 2024 e de 2025 <b>não são comparáveis</b>: o Censo 2024 não informava a situação do curso nem registrava o semipresencial. A EaD de Farmácia foi encerrada em 2025; não cresceu.')
+H2('Correções em relação à revisão de julho de 2026')
+LI(f'<b>Avaliação.</b> Os "90,6% das vagas sem ciclo ENADE 2023" dividiam concluintes participantes do exame ({G["participantes_enade"]} pessoas) por vagas. Pelas vagas dos cursos com resultado, o percentual sem avaliação era de {d(G24["pct_vagas_sem_avaliacao"])}% em 2024 e é de {SEM}% em 2025.')
+LI(f'<b>Municípios.</b> Os "75 com oferta presencial" incluíam polos EaD; com curso presencial eram {G24["municipios_presencial"]}.')
+LI(f'<b>Setor.</b> Os "6,9% em rede pública" eram a parcela das vagas presenciais; sobre o total, eram {PCT(G24["publico_vagas"], G24["vagas_total"])}%.')
+LI(f'<b>Instituições.</b> "67 IES" incluía as presentes só por polo; "1.281 IES no Brasil" contava a mesma instituição em cada estado (eram {BR24["n_ies"]}).')
+LI('<b>Perfil discente.</b> Vinha do Censo, e não do questionário do ENADE.')
+LI('<b>IAF.</b> O índice nacional usa os mesmos participantes no lugar das vagas avaliadas; é mantido como publicado, com o valor alternativo ao lado (Cap. 10), até a revisão na origem.')
 
 # ================= SUMÁRIO EXECUTIVO =================
 CHAP(None, 'Sumário executivo')
-P('Este resumo reúne, em duas páginas, os números e as conclusões essenciais do estudo, para leitura prévia por gestores e participantes do XII ENCCF.')
-P('Goiás dispõe de uma oferta expressiva de cursos de farmácia, concentrada na capital e majoritariamente privada, mas — ao contrário do que uma leitura administrativa isolada sugeria — de predominância presencial. A comparação com o Brasil, agora construída sobre a mesma base do Censo da Educação Superior usada nas 27 unidades da federação, mostra um estado que forma abaixo da densidade proporcional média do país, com concentração territorial moderada e uma lacuna de verificação de qualidade que atinge a maior parte das vagas.')
-STAT4(['67', 'IES com curso de Farmácia', '8.887', 'vagas anuais autorizadas'])
-STAT4(['47,7%', 'das vagas presenciais em Goiânia', '90,6%', 'das vagas sem ciclo ENADE 2023'])
+P('Este resumo reúne os números e as conclusões essenciais do estudo, para leitura prévia por gestores e participantes do debate sobre a nova DCN.')
+P('Goiás dispõe de uma oferta expressiva de cursos de Farmácia, concentrada na capital, majoritariamente privada e predominantemente presencial. A comparação com o Brasil, sobre a mesma base do Censo da Educação Superior usada nas 27 unidades da federação, mostra um estado com densidade de vagas acima da nacional, qualidade aferida abaixo da média e uma parte da oferta — inclusive toda a semipresencial — ainda sem avaliação.')
+STAT4([n(G['ies_ativas']), 'IES com oferta ativa de Farmácia', n(VT), 'vagas anuais em cursos ativos'])
+STAT4([d(G['goiania_pct']) + '%', 'das vagas presenciais em Goiânia', SEM + '%', 'das vagas sem resultado no ENADE 2023'])
 H2('Principais achados')
-LI('A oferta é predominantemente presencial. Das 8.887 vagas anuais, 7.247 (81,5%) são presenciais e 1.640 (18,5%) a distância — o inverso da tendência nacional, em que a EaD responde por 68,8% da capacidade do país (Cap. 4 e 5).')
-LI('A concentração geográfica é real, porém moderada. A oferta presencial existe em 75 dos 246 municípios; Goiânia detém 47,7% das vagas presenciais. Os outros 171 municípios são desertos formativos (Cap. 8).')
-LI('O vácuo avaliativo é o maior risco regulatório do estado. Das 8.887 vagas, apenas 831 (9,4%) foram avaliadas no ciclo ENADE 2023 — 90,6% da oferta ainda não passou por verificação externa de qualidade (Cap. 6).')
-LI('Forma-se abaixo da média nacional, com qualidade aferida também abaixo da média. No recorte comparável às 27 UFs, Goiás tem 119,7 vagas por 100 mil habitantes contra a média nacional de 195,4 (13º lugar), com CC/ENADE médio de 2,48 (Brasil: 2,95) e IDD de 2,01 (Brasil: 2,21) — Cap. 10.')
-LI('Há descompasso com o SUS, ainda que menos acentuado que a leitura setorial sugeria. A assistência farmacêutica pública é capilarizada (a Farmácia Popular alcança 205 dos 246 municípios), enquanto a formação, apesar de já presente em 75 municípios, segue concentrada nas regiões de saúde Central e Entorno Sul (Cap. 11).')
-P('Recomendação central. Sob o novo marco regulatório, a Farmácia já não admite oferta integralmente a distância: resta o presencial e o semipresencial. O encaminhamento, portanto, não está em vetar modalidades, e sim em assegurar, em qualquer formato, três condições: carga prática verificável, núcleo clínico consistente e vínculo efetivo com o SUS — com prioridade regulatória para fechar o vácuo avaliativo de 90,6% das vagas. Em paralelo, recomenda-se que o CRF-GO assuma o monitoramento permanente da formação no estado, com painel de indicadores atualizado anualmente. As proposições correspondentes, em linguagem de minuta, constam do Anexo I.')
-P('Reservas de método. As vagas referem-se a capacidade autorizada apurada pelo Censo da Educação Superior 2024, não a matrículas: em Goiás, 8.887 vagas autorizadas corresponderam a 9.276 matrículas e 1.065 concluintes no ciclo medido (taxa pontual de 11,5%). A densidade municipal de farmacêuticos em atividade (CNES) por estabelecimento e a empregabilidade dos egressos (RAIS) permanecem pendentes de extração; o total estadual em atividade consta do Cap. 9 (CNES, mai/2026: 3.408 profissionais; 0,48 por mil habitantes). Uma nota de proveniência completa consta do Capítulo 2.')
+LI(f'A EaD deixou de ser capacidade. São {n(VT)} vagas anuais em cursos ativos: {n(VP)} ({PCT(VP, VT)}%) presenciais e {n(VS)} ({PCT(VS, VT)}%) semipresenciais; nenhuma a distância. Outras {n(G["vagas_em_extincao"])} vagas EaD constam em cursos em extinção. No Brasil, são {n(BR["vagas_total"])} vagas ativas ({n(BR["vagas_presencial"])} presenciais, {n(BR["vagas_semipresencial"])} semipresenciais, nenhuma EaD) e {n(BR["vagas_em_extincao"])} em extinção (Cap. 4 e 5).')
+LI(f'A concentração geográfica é alta. Há curso presencial em {G["municipios_presencial"]} dos 246 municípios, e Goiânia detém {d(G["goiania_pct"])}% das vagas presenciais. Outros {SO_POLO} municípios têm apenas polo semipresencial; {DES} não têm oferta ativa (Cap. 8).')
+LI(f'A avaliação não alcança toda a oferta. Das {n(VT)} vagas, {n(G["vagas_sem_avaliacao"])} ({SEM}%) estão em cursos sem resultado no ENADE 2023, entre elas todas as semipresenciais (Cap. 6).')
+LI(f'Densidade acima da nacional, qualidade abaixo. Goiás tem {d(G["densidade"])} vagas por 100 mil habitantes contra {d(BR["densidade"])} no Brasil ({R["vagas_por_100k"]["posicao"]}º lugar), com Conceito ENADE médio de {d(UGO["CC"], 2)} (Brasil: {d(BR["CC"], 2)}) e IDD de {d(UGO["IDD"], 2)} (Brasil: {d(BR["IDD"], 2)}) — Cap. 10.')
+LI(f'Há descompasso com o SUS. A Farmácia Popular alcança {G["municipios_fp"]} dos 246 municípios, enquanto a formação ativa está em {G["municipios_ativos"]} e as vagas presenciais se concentram na região de saúde Central ({PCT(REG["Central"]["vagas"], VP)}%) (Cap. 11).')
+P(f'Recomendação central. Sob o novo marco regulatório, a Farmácia já não admite oferta integralmente a distância: resta o presencial e o semipresencial. O encaminhamento, portanto, não está em vetar modalidades, e sim em assegurar, em qualquer formato, três condições: carga prática verificável, núcleo clínico consistente e vínculo efetivo com o SUS — com prioridade regulatória para avaliar a oferta semipresencial e os demais cursos ainda sem resultado ({SEM}% das vagas). Em paralelo, recomenda-se que o CRF-GO assuma o monitoramento permanente da formação no estado, com painel de indicadores atualizado anualmente. As proposições correspondentes, em linguagem de minuta, constam do Anexo I.')
+P(f'Reservas de método. As vagas referem-se à capacidade declarada ao Censo da Educação Superior 2025, não a matrículas. Em Goiás, o Censo registrou {n(G["matriculas"])} matrículas ({n(MM["ead"])} delas em cursos EaD, hoje em extinção) e {n(G["concluintes"])} concluintes ({d(G["pct_taxa_conclusao"])}% das matrículas). A densidade municipal de farmacêuticos em atividade (CNES) por estabelecimento e a empregabilidade dos egressos (RAIS) permanecem pendentes de extração; o total estadual em atividade consta do Cap. 9 (CNES, mai/2026: {n(CNES)} profissionais; {d(CNES / POP_IBGE_2022 * 1000, 2)} por mil habitantes). Uma nota de proveniência completa consta do Capítulo 2.')
 
 # ================= APRESENTAÇÃO =================
 CHAP(None, 'Apresentação')
 P('A formação de farmacêuticos em Goiás está dimensionada e orientada para as necessidades de saúde do estado? Foi essa a pergunta que orientou o trabalho do Grupo Técnico de Ensino do CRF-GO.')
-P('A primeira edição deste estudo (fechada em 25/06/2026) respondeu a essa pergunta com base na Consulta Pública Avançada do e-MEC — um cadastro regulatório em tempo real, cuja unidade de análise é o curso e sua situação cadastral. Entre o fechamento daquela edição e a apresentação no XII ENCCF, o Observatório Nacional da Formação Farmacêutica — mesma equipe técnica, mesmo autor — consolidou uma leitura de Goiás construída sobre o Censo da Educação Superior 2024 e o ENADE/CPC 2023, agora estritamente comparável às demais 26 unidades da federação. Esta edição revisada substitui a base e-MEC pela base censitária em todo o diagnóstico quantitativo, preservando da edição original apenas os dados que não dependem dessa escolha metodológica: o contexto territorial e demográfico (Cap. 3), a demografia profissional via CNES/CRF-GO (Cap. 9, 13), o debate internacional (Cap. 12) e o marco legal (Cap. 14).')
-P('O documento parte de um diagnóstico da oferta — quantas instituições existem, com quantas vagas, em que modalidade e com qual qualidade aferida — e avança para a comparação com o Brasil, a distribuição geográfica por região de saúde, a demografia da categoria e o cruzamento com a rede de assistência farmacêutica do SUS. Os indicadores oficiais de qualidade, inclusive o valor agregado dos cursos (IDD) e o Conceito Preliminar de Curso (CPC), foram extraídos diretamente das bases do INEP.')
+P('A primeira edição deste estudo (fechada em 25/06/2026) respondeu a essa pergunta com base na Consulta Pública Avançada do e-MEC — um cadastro regulatório em tempo real, cuja unidade de análise é o curso e sua situação cadastral. A revisão de julho substituiu a base e-MEC pelo Censo da Educação Superior 2024 e pelo ENADE/CPC 2023, comparáveis às demais 26 unidades da federação. Esta edição atualiza o diagnóstico para o Censo 2025, preservando os dados que não dependem dessa base: o contexto territorial e demográfico (Cap. 3), a demografia profissional via CNES/CRF-GO (Cap. 9 e 13), o debate internacional (Cap. 12) e o marco legal (Cap. 14).')
+P('O documento parte de um diagnóstico da oferta — quantas instituições existem, com quantas vagas, em que modalidade e com qual qualidade aferida — e avança para a comparação com o Brasil, a distribuição geográfica por região de saúde, a demografia da categoria e o cruzamento com a rede de assistência farmacêutica do SUS. Os indicadores oficiais de qualidade, inclusive o valor agregado dos cursos (IDD) e o Conceito Preliminar de Curso (CPC), foram extraídos das bases do INEP.')
 P('O momento da publicação não é casual. O país revê as Diretrizes Curriculares Nacionais do curso de Farmácia e reconstrói o marco da educação a distância, e Goiás, por combinar oferta expressiva e forte dependência do SUS, reúne condições para contribuir com esse debate a partir de evidências. Soma-se a isso a atribuição legal do conselho de zelar pela qualidade do exercício profissional, que começa na formação.')
 P('O estudo não emite juízo sobre instituições individuais: os números são tratados de forma agregada, com o objetivo de identificar padrões estaduais úteis à decisão pública. Onde faltou informação, registramos a lacuna e indicamos a fonte e o método para obtê-la, em vez de preenchê-la por suposição. É esse cuidado que sustenta o uso do documento como base técnica.')
 
@@ -72,216 +90,162 @@ PART('Parte I — A questão e o método', 'Antes de medir, é preciso enunciar 
 CHAP('1', 'Introdução: a formação como política de saúde')
 P('A formação de profissionais de saúde é, antes de tudo, uma política de saúde. Essa afirmação, que pode soar óbvia, costuma ser esquecida quando se discute ensino superior apenas pela ótica da expansão do acesso. O número, a distribuição geográfica e a qualificação dos farmacêuticos formados hoje determinam, anos depois, a capacidade concreta de um território de garantir o uso seguro e racional de medicamentos — na farmácia comunitária, no hospital, na atenção primária, na vigilância sanitária e na gestão pública.')
 P('Quando a oferta formadora cresce em sintonia com a necessidade assistencial e sob controle de qualidade, o resultado é mais saúde: profissionais bem preparados, distribuídos onde a população precisa deles. Quando cresce desacoplada da necessidade e da verificação de qualidade, o resultado é outro — desperdício de recursos públicos e privados, frustração de expectativas de milhares de jovens e, no limite, risco à população que recebe um cuidado farmacêutico aquém do exigível.')
-P('O estado oferece um caso particularmente instrutivo. É um território interiorizado, de dimensões continentais em escala regional, fortemente dependente do Sistema Único de Saúde. A leitura mais recente — construída sobre o Censo da Educação Superior 2024 — mostra uma oferta que, ao contrário do que a fotografia cadastral do e-MEC sugeria, permanece majoritariamente presencial, ainda concentrada na capital, com qualidade aferida abaixo da média nacional e um vácuo avaliativo que atinge nove em cada dez vagas.')
-P('A oferta de cursos em Goiás é expressiva. O que está em questão é a sua concentração na capital, a verificação de qualidade — ainda incompleta para a maior parte das vagas — e a distância entre o que se forma e o que o SUS demanda.')
-P('Cada capítulo submete essa leitura ao teste dos dados. A correção mais relevante desta edição em relação à original diz respeito exatamente à magnitude e à direção de um dos achados centrais — a composição por modalidade —, tema do Capítulo 4. Essa correção não enfraquece o argumento: o que sobrevive ao confronto com o dado oficial mais comparável é o que pode, de fato, orientar política pública.')
+P(f'O estado oferece um caso particularmente instrutivo. É um território interiorizado, de dimensões continentais em escala regional, fortemente dependente do Sistema Único de Saúde. A leitura mais recente — o Censo da Educação Superior 2025 — mostra uma oferta majoritariamente presencial, concentrada na capital, com qualidade aferida abaixo da média nacional e {SEM}% das vagas em cursos ainda sem resultado no ENADE.')
+P('A oferta de cursos em Goiás é expressiva. O que está em questão é a sua concentração na capital, a verificação de qualidade — ainda incompleta para parte das vagas — e a distância entre o que se forma e o que o SUS demanda.')
+P('Cada capítulo submete essa leitura ao teste dos dados. Duas mudanças desta edição pedem atenção: o encerramento da EaD como capacidade (Cap. 4) e a correção da medida de avaliação (Cap. 6). O que sobrevive ao confronto com o dado oficial é o que pode, de fato, orientar política pública.')
 
 CHAP('2', 'Metodologia e fontes')
-P('Esta edição revisada combina duas camadas de apuração. A primeira, herdada da edição original (fechada em 25/06/2026), extraiu e limpou os 101 registros de cursos de Farmácia de Goiás e os 1.592 registros nacionais da Consulta Pública Avançada do e-MEC, organizados por situação cadastral, modalidade, setor administrativo e conceitos oficiais. A segunda camada, incorporada nesta revisão, substitui a base primária de vagas, modalidade, concentração e qualidade pelo Censo da Educação Superior 2024 e pelos microdados ENADE/CPC 2023 (INEP/MEC), consolidados pelo Observatório Nacional da Formação Farmacêutica — mesma metodologia aplicada às 27 unidades da federação, com extração em 27/06/2026.')
-P('A opção pela base censitária como referência principal desta edição decorre de três razões declaradas: (i) permite comparação direta e homogênea com as demais 26 UFs, o que o e-MEC, por si só, não assegura; (ii) mede a vaga efetivamente ofertada por instituição no ano-base, e não o registro cadastral de um curso — inclusive os ainda sem turma iniciada; (iii) é a mesma base sobre a qual o INEP calcula os indicadores oficiais de qualidade (CC, ENADE, IDD, CPC), o que permite cruzá-los sem transposição de fonte. A situação cadastral (ativo/em extinção/extinto) e o recorte setorial fino permanecem apoiados no e-MEC, por não terem equivalente direto no Censo, e são identificados como tais em cada figura.')
+P(f'Esta edição combina duas camadas de apuração. A primeira, herdada da edição original (fechada em 25/06/2026), extraiu e limpou os 101 registros de cursos de Farmácia de Goiás e os 1.592 registros nacionais da Consulta Pública Avançada do e-MEC. A segunda mede vagas, modalidade, concentração e matrículas pelo Censo da Educação Superior 2025 ({EXTRACAO}) e a qualidade pelos microdados ENADE/CPC 2023, na metodologia que o Observatório Nacional da Formação Farmacêutica aplica às 27 unidades da federação.')
+P('A opção pela base censitária como referência principal decorre de três razões declaradas: (i) permite comparação direta e homogênea com as demais 26 UFs, o que o e-MEC, por si só, não assegura; (ii) mede a vaga declarada por instituição no ano-base e, a partir de 2025, a situação de cada curso; (iii) permite cruzar, pelo código do curso, a oferta com os indicadores oficiais de qualidade (ENADE, IDD, CPC). O quadro cadastral do e-MEC (101 registros) permanece identificado como tal onde aparece.')
+H2('Regras de contagem do Censo 2025')
+LI('Capacidade (vagas, cursos, instituições, municípios, polos): só a oferta em atividade. A que está extinta ou em extinção é informada à parte.')
+LI('Pessoas (matrículas, ingressantes, concluintes, perfil): todas, inclusive as de cursos em extinção.')
+LI('Modalidade: presencial, a distância e semipresencial, cada uma por si.')
+LI('Recortes suprimidos pelo INEP (marcados com "-") são tratados como ausentes, nunca como zero. Nos polos, isso atinge quase todo o perfil dos estudantes.')
+LI('Os índices comparativos entre estados (ICT, IAF, ICON, HHI) seguem a definição do Observatório Nacional, que conta municípios com qualquer registro de curso; onde a regra de oferta ativa muda o resultado, os dois valores são mostrados.')
 H2('Princípios e escolhas')
 P('Quatro escolhas metodológicas estruturam o trabalho. A primeira é a rastreabilidade: toda afirmação quantitativa tem fonte declarada, e nenhuma estatística é apresentada sem que se saiba de onde vem e a que ano se refere. A segunda é a disciplina diante da lacuna: sempre que uma medida exige um dado não disponível, ele é assinalado como "a extrair" ou "Dado a integrar", com a base e o método indicados. A terceira é a distinção conceitual rigorosa — em especial entre o farmacêutico inscrito no conselho, o farmacêutico em atividade (CNES) e a vaga autorizada (capacidade, não matrícula). A quarta é a natureza declarada das projeções: cenários futuros são extrapolações de premissas explícitas, jamais previsões.')
-H2('O que mudou entre as duas edições')
-P('A tabela seguinte resume a mudança de base e por que ela altera a magnitude — e, em um ponto, a direção — dos achados centrais.')
+H2('Da leitura cadastral à censitária, e de 2024 a 2025')
+P('Os dois quadros seguintes resumem as mudanças de base. O segundo não é uma série: vagas de 2024 e 2025 não são comparáveis.')
 TABLE('Quadro 2.1 — Duas leituras de Goiás', [
- ['Indicador', 'e-MEC jun/2026 (edição original)', 'Censo INEP 2024 (esta edição)'],
- ['Vagas autorizadas', '19.589', '8.887 (7.247 presencial + 1.640 EaD)'],
- ['Unidade de oferta', '53 cursos ativos (101 registros)', '67 IES / 35 mantenedoras'],
- ['Municípios com oferta', '15 de 246', '75 de 246'],
- ['Concentração em Goiânia', '82,8% do total de vagas', '47,7% da oferta presencial'],
- ['Modalidade dominante', 'Semipresencial (67,4%)', 'Presencial (81,5%)'],
- ['Vagas sem avaliação', '76%', '90,6%'],
-], note='Fonte: e-MEC (Consulta Pública Avançada, 25/06/2026) e Censo da Educação Superior 2024/ENADE-CPC 2023 (Observatório Nacional da Formação Farmacêutica, extração 27/06/2026).')
-P('Limites de fonte, declarados de saída. O Censo atribui a vaga a distância ao estado-sede da mantenedora, não ao polo de entrega — a densidade e a concentração aqui medidas descrevem a capacidade sediada, não necessariamente onde a EaD chega fisicamente. A ocupação real das vagas (matrícula) é inferior à capacidade autorizada: em Goiás, 9.276 matrículas para 8.887 vagas do ciclo mais recente. A confirmação de detalhes adicionais (polos, egressos) depende de extrações dirigidas, listadas no Apêndice A7.')
+ ['Indicador', 'e-MEC jun/2026 (edição original)', 'Censo INEP 2025 (esta edição)'],
+ ['Vagas anuais', '19.589', f'{n(VT)} ativas ({n(VP)} presenciais + {n(VS)} semipresenciais)'],
+ ['Unidade de oferta', '53 cursos ativos (101 registros)', f'{G["cursos"]["presencial"] + G["cursos"]["semipresencial"]} cursos ativos; {G["ies_com_vaga"]} IES com vagas, {G["mantenedoras"]} mantenedoras'],
+ ['Municípios com oferta', '15 de 246', f'{G["municipios_ativos"]} de 246 ({G["municipios_presencial"]} com curso presencial)'],
+ ['Concentração em Goiânia', '82,8% do total de vagas', f'{d(G["goiania_pct"])}% das vagas presenciais'],
+ ['Modalidade dominante', 'Semipresencial (67,4%)', f'Presencial ({PCT(VP, VT)}%)'],
+ ['Vagas sem avaliação', '76%', f'{SEM}%'],
+], note=f'Fonte: e-MEC (Consulta Pública Avançada, 25/06/2026) e Censo da Educação Superior 2025/ENADE 2023 ({EXTRACAO}). O percentual de 76% é o publicado na edição original e não foi recalculado.')
+TABLE('Quadro 2.2 — Goiás no Censo 2024 e no Censo 2025', [
+ ['Indicador', 'Censo 2024', 'Censo 2025'],
+ ['Vagas anuais (capacidade)', n(G24['vagas_total']), n(VT) + ' (ativas)'],
+ ['• presenciais', n(G24['vagas']['presencial']), n(VP)],
+ ['• a distância', n(G24['vagas']['ead']), '0'],
+ ['• semipresenciais', 'não existia', n(VS)],
+ ['Vagas em cursos em extinção', 'não informado', n(G['vagas_em_extincao'])],
+ ['Municípios com curso presencial', n(G24['municipios_presencial']), n(G['municipios_presencial'])],
+ ['Municípios com algum registro', n(G24['municipios_registro']), n(G['municipios_registro'])],
+ ['Matrículas', n(G24['matriculas']), n(G['matriculas'])],
+ ['Ingressantes', n(G24['ingressos']), n(G['ingressos'])],
+ ['Concluintes', n(G24['concluintes']), n(G['concluintes'])],
+ ['Vagas sem resultado no ENADE 2023', d(G24['pct_vagas_sem_avaliacao']) + '%', SEM + '%'],
+ ['Brasil: vagas (capacidade)', n(BR24['vagas_total']), n(BR['vagas_total']) + ' (ativas)'],
+], note='Vagas de 2024 e 2025 NÃO são comparáveis: o Censo 2024 não informava a situação do curso nem registrava o semipresencial. Matrículas, ingressantes e concluintes contam pessoas em todos os cursos. Fonte: INEP, Censo da Educação Superior 2024 e 2025.')
+P(f'Limites de fonte, declarados de saída. O Censo atribui a vaga semipresencial (como atribuía a EaD) ao estado-sede da mantenedora, não ao polo de entrega: densidade e concentração descrevem a capacidade sediada. Matrícula é estoque de várias turmas, inclusive de cursos em extinção, e não deve ser dividida pela vaga anual como se medisse ocupação: foram {n(G["matriculas"])} matrículas e {n(G["ingressos"])} ingressantes em 2025. Detalhes adicionais (egressos, campos de prática) dependem das extrações dirigidas do Apêndice A7.')
 
 PART('Parte II — O diagnóstico', 'A fotografia da oferta: quantas instituições formam, onde, em que modalidade, com quantas vagas e com qual qualidade verificada.')
 
 CHAP('3', 'Goiás: território, população e saúde')
-P('Nenhum diagnóstico sobre formação faz sentido fora do território que ele serve. Goiás tem cerca de 7,42 milhões de habitantes (estimativa IBGE, 2025) distribuídos em 246 municípios, organizados pela Secretaria de Estado da Saúde (SES-GO) em 18 regiões de saúde, agrupadas em 5 macrorregiões: Centro-Oeste, Centro Norte, Centro Sudeste, Nordeste e Sudoeste. É um estado de povoamento relativamente disperso, com uma capital que polariza fortemente a economia, os serviços e — como se verá — a oferta de ensino superior.')
-P('O traço estrutural mais decisivo para este estudo é a relação da população com o sistema de saúde. Em Goiás, cerca de 74% da população depende exclusivamente do SUS. A assistência pública organiza-se nas 18 regiões de saúde citadas, arranjo que define como o cuidado deve, idealmente, distribuir-se pelo território — e que esta edição passa a usar como camada territorial de análise (Cap. 8 e 11), substituindo a estimativa por geocodificação da edição original.')
-STAT4(['7,42 mi', 'habitantes (IBGE, 2025)', '246', 'municípios em 18 regiões de saúde'])
+P(f'Nenhum diagnóstico sobre formação faz sentido fora do território que ele serve. Goiás tem cerca de {d(G["populacao"] / 1e6, 2)} milhões de habitantes (estimativa IBGE, {G["pop_ano"]}) distribuídos em 246 municípios, organizados pela Secretaria de Estado da Saúde (SES-GO) em 18 regiões de saúde, agrupadas em 5 macrorregiões: Centro-Oeste, Centro Norte, Centro Sudeste, Nordeste e Sudoeste. É um estado de povoamento relativamente disperso, com uma capital que polariza fortemente a economia, os serviços e — como se verá — a oferta de ensino superior.')
+P('O traço estrutural mais decisivo para este estudo é a relação da população com o sistema de saúde. Em Goiás, cerca de 74% da população depende exclusivamente do SUS. A assistência pública organiza-se nas 18 regiões de saúde citadas, arranjo que define como o cuidado deve, idealmente, distribuir-se pelo território — e que este estudo usa como camada territorial de análise (Cap. 8 e 11).')
+STAT4([d(G['populacao'] / 1e6, 2) + ' mi', f'habitantes (IBGE, {G["pop_ano"]})', '246', 'municípios em 18 regiões de saúde'])
 P('Dessas características decorrem duas orientações que reaparecem ao longo da análise. A primeira: por ser fortemente SUS-dependente e interiorizado, Goiás demanda uma formação voltada ao cuidado clínico, à assistência farmacêutica e à atenção primária, e capilarizada para além da capital. A segunda: por já dispor de um mercado profissional volumoso — mais de 14 mil farmacêuticos inscritos no CRF-GO —, o diferencial do egresso goiano desloca-se da quantidade para a qualificação clínica e tecnológica.')
-P('Há, ainda, um dado de saúde pública que antecipa o Capítulo 11: a rede de assistência farmacêutica goiana é ampla, com a Farmácia Popular presente em 205 dos 246 municípios — bem mais capilarizada do que a oferta formadora, hoje presente em 75. O contraste entre essa capilaridade assistencial e a concentração da formação será um dos eixos analíticos do estudo.')
+P(f'Há, ainda, um dado de saúde pública que antecipa o Capítulo 11: a rede de assistência farmacêutica goiana é ampla, com a Farmácia Popular presente em {G["municipios_fp"]} dos 246 municípios (out/2026) — bem mais capilarizada do que a oferta formadora ativa, presente em {G["municipios_ativos"]}. O contraste entre essa capilaridade assistencial e a concentração da formação será um dos eixos analíticos do estudo.')
 
 CHAP('4', 'A oferta de formação')
-P('O Censo da Educação Superior 2024 identifica 67 instituições de ensino superior (IES), sob 35 mantenedoras distintas, ofertando o curso de Farmácia em Goiás — um mercado pulverizado e competitivo (HHI de 0,062 por IES, muito abaixo do limiar de concentração de 0,25). Esse número de IES é superior aos 53 "cursos ativos" da leitura cadastral e-MEC, porque a unidade de contagem difere: o Censo conta instituições ofertantes no ano-base, ao passo que o e-MEC conta registros de curso, que podem estar duplicados por campus ou por habilitação. A situação cadastral (ativo/em extinção/extinto) permanece um dado e-MEC sem equivalente direto no Censo: dos 101 registros, 53 seguem ativos, 34 em extinção e 14 extintos — mortalidade cadastral concentrada nos cursos integralmente a distância, cuja oferta migrou de rótulo após a Portaria MEC nº 2.041/2023 (Cap. 7).')
+P(f'No Censo da Educação Superior 2025, {G["ies_com_vaga"]} instituições, sob {G["mantenedoras"]} mantenedoras, têm vagas de Farmácia em atividade em Goiás, em {G["cursos"]["presencial"]} cursos presenciais e {G["cursos"]["semipresencial"]} semipresencial — um mercado pulverizado (HHI de {d(G["HHI"], 3)} por IES, muito abaixo do limiar de concentração de 0,25). Contando também quem atua no estado apenas por polo semipresencial, são {G["ies_ativas"]} IES com oferta ativa; {G["ies_registro"]} têm algum registro, inclusive só em cursos em extinção. O Censo passou a registrar a situação de cada curso: {G["cursos_em_extincao"]} cursos EaD sediados em Goiás constam como em extinção. O cadastro e-MEC de jun/2026, de unidade de contagem diferente, indicava em seus 101 registros 53 ativos, 34 em extinção e 14 extintos (Cap. 7).')
 FIGURE('fig_situacao.png', 'Figura 4.0 — Situação cadastral dos registros e-MEC (101 registros). Fonte: e-MEC, jun/2026.', width_mm=110)
-P('Quanto à modalidade, a leitura censitária inverte o quadro que a fotografia cadastral sugeria: das 8.887 vagas anuais, 7.247 (81,5%) são presenciais e apenas 1.640 (18,5%) são a distância — 38 cursos presenciais contra 5 cursos EaD sediados no estado. É o oposto da tendência nacional, em que a EaD responde por 68,8% da capacidade do país. Essa aparente contradição com a leitura cadastral (que apontava 67,4% das vagas em cursos "semipresenciais") tem explicação metodológica: o e-MEC registra a criação de cursos recentes majoritariamente sob o rótulo semipresencial, mas o Censo, ao medir a vaga efetivamente ofertada no ano-base 2024, ainda não capturou plenamente esse movimento — sinal de que a próxima edição do Censo deve aproximar as duas leituras (ver Quadro 2.1).')
-STAT4(['67', 'IES / 35 mantenedoras', '81,5%', 'da oferta é presencial'])
-FIGURE('fig_modalidade.png', 'Figura 4.1 — Vagas autorizadas por modalidade de ensino. Fonte: Censo INEP 2024.', width_mm=95)
-P('Quanto ao setor administrativo, a oferta segue majoritariamente privada: 93,1% das vagas estão em IES privadas, contra 6,9% em instituições públicas (Censo INEP 2024) — recorte mais preciso do que a estimativa e-MEC anterior (98,3%/1,7%), que superestimava a dependência privada por não decompor o setor administrativo por vaga. Em um estado em que três de cada quatro habitantes dependem do SUS, a parcela pública seguir minoritária é, ainda assim, um achado de política digno de registro.')
-FIGURE('fig_setor.png', 'Figura 4.2 — Vagas autorizadas por dependência administrativa. Fonte: Censo INEP 2024.', width_mm=95)
-P('O predomínio privado não é, em si, um problema — boa parte da formação em saúde no Brasil é privada e de qualidade. O ponto relevante é outro: quando a oferta pública é mínima, o controle de qualidade externo (CC, ENADE, IDD, CPC) torna-se a principal salvaguarda do interesse público — e é justamente essa salvaguarda que, como se verá no Capítulo 6, ainda não alcançou a maior parte da oferta.')
+P(f'Quanto à modalidade, das {n(VT)} vagas anuais em cursos ativos, {n(VP)} ({PCT(VP, VT)}%) são presenciais e {n(VS)} ({PCT(VS, VT)}%) semipresenciais, todas estas em um único curso. Não há curso a distância em atividade. No Brasil, o semipresencial responde por {d(BR["pct_semipresencial"])}% das vagas ativas. A revisão de julho antecipava que o Censo seguinte aproximaria a leitura censitária da cadastral, em que o semipresencial era majoritário (67,4%): em Goiás, isso não ocorreu em 2025.')
+STAT4([n(G['ies_com_vaga']), f'IES com vagas / {G["mantenedoras"]} mantenedoras', PCT(VP, VT) + '%', 'das vagas ativas são presenciais'])
+FIGURE('fig_modalidade.png', 'Figura 4.1 — Vagas anuais em cursos ativos por modalidade. Fonte: Censo INEP 2025.', width_mm=78)
+P(f'Quanto ao setor administrativo, a oferta segue majoritariamente privada: {PCT(PRIV, VT)}% das vagas ativas estão em IES privadas, contra {PCT(G["publico_vagas"], VT)}% ({n(G["publico_vagas"])} vagas, todas presenciais) em instituições públicas. Em um estado em que três de cada quatro habitantes dependem do SUS, a parcela pública ser tão pequena é um achado de política digno de registro.')
+FIGURE('fig_setor.png', 'Figura 4.2 — Vagas ativas por dependência administrativa. Fonte: Censo INEP 2025.', width_mm=78)
+P('O predomínio privado não é, em si, um problema — boa parte da formação em saúde no Brasil é privada e de qualidade. O ponto relevante é outro: quando a oferta pública é mínima, o controle de qualidade externo (ENADE, IDD, CPC) torna-se a principal salvaguarda do interesse público — e essa salvaguarda, como se verá no Capítulo 6, ainda não alcançou toda a oferta.')
 
 CHAP('5', 'Vagas e concentração')
-P('Contar instituições é necessário, mas insuficiente: uma IES de 30 vagas e outra de 1.360 pesam de modo radicalmente diferente sobre o mercado. As 67 IES de Goiás somam 8.887 vagas anuais autorizadas — e a distribuição dessas vagas é desigual, ainda que menos extrema do que a leitura cadastral original sugeria.')
-TABLE('Quadro 5.1 — As 15 maiores IES por vagas (Censo INEP 2024)', [
- ['IES', 'Vagas', 'Categoria'],
- ['Centro Universitário Estácio de Goiás', '1.360', 'Privada'],
- ['Centro Universitário Goyazes', '443', 'Privada'],
- ['Faculdade Logos', '420', 'Privada'],
- ['Universidade Estadual de Goiás', '409', 'Pública Estadual'],
- ['Centro Universitário Universo Goiânia', '403', 'Privada'],
- ['Universidade Evangélica de Goiás', '325', 'Privada'],
- ['Centro Universitário Alfredo Nasser', '257', 'Privada'],
- ['Universidade Paulista', '250', 'Privada'],
- ['Centro Universitário Cambury', '213', 'Privada'],
- ['Centro Universitário Facunicamps Goiânia', '200', 'Privada'],
- ['Faculdade Quirinópolis', '200', 'Privada'],
- ['Centro Universitário Facunicamps', '170', 'Privada'],
- ['Faculdade Anhanguera de Anápolis', '160', 'Privada'],
- ['Pontifícia Universidade Católica de Goiás', '160', 'Privada'],
- ['Faculdade Evangélica de Valparaíso', '160', 'Privada'],
-], note='Fonte: Censo INEP 2024, agregado estadual por IES (Observatório Nacional). As 15 IES listadas (maior ranking disponível) somam 5.130 vagas (57,7% do total); as 52 IES restantes, de menor porte individual, respondem pelas demais 3.757 vagas (42,3%) e estão detalhadas no painel interativo.')
-FIGURE('fig_ranking_ies.png', 'Figura 5.1 — As 10 maiores IES por vagas autorizadas. Fonte: Censo INEP 2024.', width_mm=155)
-P('A maior IES isolada (Estácio de Goiás, 1.360 vagas) responde por 15,3% do total estadual — concentração relevante, mas muito distante do quadro da leitura e-MEC original, que apontava dois cursos, ainda sem turma iniciada, de 5.000 vagas cada. A medida formal de concentração confirma o novo quadro: o índice Herfindahl-Hirschman (HHI) por IES é de 0,062 (620 na escala 0–10.000) — mercado pulverizado —, e as razões de concentração mostram que as 2 maiores IES detêm 24,9% das vagas (CR2) e as 10 maiores, 59,1% (CR10). Todos os três indicadores são substancialmente menores do que os da leitura e-MEC (HHI 1.387; CR2 51%; CR10 72%), porque medem por instituição ofertante no Censo, e não por registro de curso no e-MEC — entre os quais os dois cursos ainda não iniciados distorciam desproporcionalmente a leitura cadastral.')
-STAT4(['0,062', 'HHI por IES (mercado pulverizado)', '24,9% / 59,1%', 'CR2 / CR10'])
-FIGURE('fig_concentracao.png', 'Figura 5.2 — Concentração da oferta presencial: Goiânia × demais municípios, e razões de concentração CR2/CR10. Fonte: Censo INEP 2024.', width_mm=155)
-P('Vaga autorizada não é vaga preenchida. Em Goiás, o próprio Censo permite a comparação direta: as 8.887 vagas anuais corresponderam a 9.276 matrículas e 1.065 concluintes no ciclo medido — uma taxa pontual de conclusão de 11,5%, coerente com a referência nacional (10,6%). A distinção entre capacidade instalada e matrícula efetiva permanece central: ao longo do livro, "oferta" designa capacidade — um teto, não um fluxo.')
+P(f'Contar instituições é necessário, mas insuficiente: uma IES de 30 vagas e outra de {n(TOP[0]["vagas"])} pesam de modo radicalmente diferente sobre o mercado. As {G["ies_com_vaga"]} IES de Goiás somam {n(VP)} vagas presenciais ativas — {n(VT)} com as semipresenciais —, distribuídas de forma desigual.')
+TABLE('Quadro 5.1 — As 15 maiores IES por vagas presenciais ativas (Censo INEP 2025)',
+      [['IES', 'Vagas', 'Categoria']] + [[nome_ies(x['nome']), n(x['vagas']), x['categoria']] for x in TOP[:15]],
+      note=f'Fonte: Censo INEP 2025. As 15 IES listadas somam {n(SOMA15)} vagas ({PCT(SOMA15, VP)}% das presenciais); as {G["ies_com_vaga"] - 15} demais respondem por {n(VP - SOMA15)} ({PCT(VP - SOMA15, VP)}%). As {n(VS)} vagas semipresenciais, de uma única instituição, não entram neste ordenamento; somadas à sua oferta presencial, ela passaria a figurar entre as maiores.',
+      widths=[0.58, 0.14, 0.28])
+FIGURE('fig_ranking_ies.png', 'Figura 5.1 — As 10 maiores IES por vagas presenciais ativas. Fonte: Censo INEP 2025.', width_mm=155)
+P(f'A maior IES isolada ({n(TOP[0]["vagas"])} vagas) responde por {PCT(TOP[0]["vagas"], VP)}% das vagas presenciais — concentração relevante, mas muito distante do quadro da leitura e-MEC original, que apontava dois cursos, ainda sem turma iniciada, de 5.000 vagas cada. A medida formal confirma: o índice Herfindahl-Hirschman (HHI) por IES sobre as vagas presenciais é de {d(G["HHI"], 3)} ({n(DATA["concentracao"]["hhi"])} na escala 0–10.000), as 2 maiores IES detêm {d(G["CR2"] * 100)}% (CR2) e as 10 maiores, {d(G["CR10"] * 100)}% (CR10). Os três indicadores são menores que os da leitura e-MEC (HHI 1.387; CR2 51%; CR10 72%), que media registros de curso.')
+STAT4([d(G['HHI'], 3), 'HHI por IES (mercado pulverizado)', f'{d(G["CR2"] * 100)}% / {d(G["CR10"] * 100)}%', 'CR2 / CR10'])
+FIGURE('fig_concentracao.png', 'Figura 5.2 — Concentração da oferta presencial: Goiânia × demais municípios, e razões CR2/CR10. Fonte: Censo INEP 2025.', width_mm=155)
+P(f'Vaga não é matrícula. Em 2025, o Censo registrou em Goiás {n(G["matriculas"])} matrículas — {n(MM["presencial"])} presenciais, {n(MM["ead"])} em cursos EaD (hoje em extinção) e {n(MM["semipresencial"])} semipresenciais — e {n(G["concluintes"])} concluintes, uma razão de {d(G["pct_taxa_conclusao"])}% (Brasil: {d(BR["taxa_conclusao"])}%). A distinção entre capacidade instalada e matrícula efetiva permanece central: ao longo do livro, "oferta" designa capacidade — um teto, não um fluxo.')
 
 CHAP('6', 'Qualidade e avaliação')
-P('Aqui o diagnóstico encontra seu ponto mais sensível. A expansão da oferta só é defensável se acompanhada de verificação de qualidade — e é precisamente nesse ponto que os dados revelam a lacuna mais severa do estudo, agora medida com maior precisão pelo Censo/ENADE do que pela leitura cadastral original.')
-P('Das 8.887 vagas autorizadas em Goiás, apenas 831 (9,4%) foram efetivamente avaliadas no ciclo ENADE 2023 — ou seja, 90,6% da oferta (8.056 vagas) opera sem ciclo avaliativo concluído. É uma lacuna maior do que a estimativa da edição original (76%), porque a base de vagas do Censo é mais ampla do que o recorte de cursos ativos do e-MEC, ao passo que o número de vagas efetivamente avaliadas pelo ENADE 2023 é o mesmo em ambas as leituras.')
-STAT4(['90,6%', 'das vagas sem ciclo ENADE 2023', '831', 'vagas efetivamente avaliadas'])
-FIGURE('fig_avaliacao.png', 'Figura 6.0 — Vagas com e sem ciclo avaliativo ENADE concluído. Fonte: INEP/ENADE 2023.', width_mm=110)
-P('Onde há medida, Goiás fica abaixo da média nacional: o Conceito de Curso médio, apurado a partir do ciclo ENADE 2023, é 2,48 em Goiás contra 2,95 no Brasil; o IDD (indicador de valor agregado, calculado sobre 28 cursos com ciclo avaliativo suficiente) é 2,01 em Goiás contra 2,21 no Brasil; e o CPC contínuo é 2,69 em Goiás contra 2,76 no Brasil. Nenhum desses três indicadores estava disponível na edição original, que registrava CC/ENADE/IDD como consulta direta ao INEP com cobertura distinta de cursos (3,64/2,40/2,59) — números que não são diretamente comparáveis aos desta edição por usarem outro critério de inclusão de cursos.')
+P('Aqui o diagnóstico encontra um ponto sensível. A expansão da oferta só é defensável se acompanhada de verificação de qualidade — e é nesse ponto que esta edição precisa corrigir a anterior.')
+P(f'Das {n(VT)} vagas ativas em 2025, {n(G["vagas_avaliadas"])} ({PCT(G["vagas_avaliadas"], VT)}%) pertencem a cursos com resultado no ENADE 2023, e {n(G["vagas_sem_avaliacao"])} ({SEM}%), a cursos sem resultado: {n(G["vagas_sem_avaliacao"] - VS)} presenciais e todas as {n(VS)} semipresenciais. A revisão de julho informava 90,6%, número obtido ao dividir os {G["participantes_enade"]} concluintes que fizeram o exame pelas vagas. Pelo critério correto, o percentual em 2024 era de {d(G24["pct_vagas_sem_avaliacao"])}%.')
+STAT4([SEM + '%', 'das vagas sem resultado no ENADE 2023', n(G['vagas_avaliadas']), 'vagas em cursos avaliados'])
+FIGURE('fig_avaliacao.png', 'Figura 6.0 — Vagas de 2025 em cursos com e sem resultado no ENADE 2023. Fonte: Censo INEP 2025 / ENADE 2023.', width_mm=110)
+P(f'Onde há medida, Goiás fica abaixo da média nacional: o Conceito ENADE médio é {d(UGO["CC"], 2)} em Goiás contra {d(BR["CC"], 2)} no Brasil; o IDD (indicador de valor agregado, sobre {G["cursos_idd"]} cursos) é {d(UGO["IDD"], 2)} contra {d(BR["IDD"], 2)}; e o CPC contínuo é {d(UGO["CPC"], 2)} contra {d(BR["CPC"], 2)}. São os resultados do ciclo 2023, sem edição mais nova. A edição original registrava CC/ENADE/IDD de consulta direta ao INEP, com outra cobertura de cursos (3,64/2,40/2,59), não comparáveis a estes.')
 FIGURE('fig_qualidade.png', 'Figura 6.1 — Indicadores de qualidade aferida: Goiás × Brasil. Fonte: INEP/ENADE 2023.', width_mm=140)
-P('O achado precisa ser lido com cuidado. A ausência de ciclo avaliativo não autoriza a conclusão de que a oferta tem má qualidade: o que os dados mostram é que essa qualidade, na maior parte dos casos, ainda não foi verificada. Em um sistema majoritariamente privado (93,1% das vagas), a avaliação externa é a principal garantia do interesse público, e sua ausência sobre 90,6% das vagas constitui, por si, o principal risco regulatório identificado neste estudo — tema que retoma o Capítulo 15 (SWOT) e orienta a Proposição 1 do Capítulo 16.')
+P(f'O achado precisa ser lido com cuidado. A ausência de resultado não autoriza a conclusão de que a oferta tem má qualidade: o que os dados mostram é que essa qualidade ainda não foi verificada. Em um sistema majoritariamente privado ({PCT(PRIV, VT)}% das vagas), a avaliação externa é a principal garantia do interesse público, e sua ausência sobre {SEM}% das vagas — inclusive todo o semipresencial — é um risco regulatório relevante, retomado no Capítulo 15 (SWOT) e na Proposição 3 do Capítulo 16.')
 H2('Corpo docente, infraestrutura e perfil discente')
-P('O ciclo avaliativo, onde ocorre, também permite abrir a "caixa-preta" da qualidade em três dimensões que a leitura cadastral original não alcançava. O corpo docente dos cursos avaliados é predominantemente qualificado — 93,2% dos docentes têm mestrado ou doutorado, 95,2% atuam em regime integral ou parcial (não horista) e 62,6% são doutores —, o que indica que o vácuo avaliativo (Cap. 6) não decorre de precariedade docente, mas da ausência de ciclo ENADE/CPC concluído para a maior parte da oferta.')
-FIGURE('fig_docente_infra.png', 'Figura 6.2 — Corpo docente (% dos cursos avaliados) e dimensões de infraestrutura do CPC (escala 1–6). Fonte: Censo INEP 2024 / ENADE-CPC 2023.', width_mm=160)
-P('Nas dimensões de infraestrutura do Conceito Preliminar de Curso, a organização didático-pedagógica (5,46) e a infraestrutura física (5,19) pontuam bem acima da mediana da escala 1–6; a oportunidade de ampliação da formação profissional (4,67) é a dimensão relativamente mais fraca, ainda que também positiva. O perfil discente, apurado pelo questionário do estudante do ENADE 2023, mostra um corpo discente majoritariamente feminino (70,7%), com presença relevante de estudantes negros, pardos ou indígenas (53,8%) e concentração expressiva no turno noturno (61,0%) — compatível com um público que concilia trabalho e estudo. O financiamento estudantil (FIES/PROUNI) alcança apenas 5,6% dos concluintes, indicando que a expansão privada da oferta (Cap. 4) se sustenta majoritariamente em mensalidade plena, não em crédito ou bolsa federal.')
-FIGURE('fig_perfil_discente.png', 'Figura 6.3 — Perfil do corpo discente dos cursos avaliados. Fonte: ENADE 2023, questionário do estudante.', width_mm=140)
+P(f'O ciclo avaliativo, onde ocorre, permite examinar a qualidade em outras dimensões. O corpo docente dos cursos avaliados é predominantemente qualificado — {d(G["docente"]["mestres"])}% dos docentes têm mestrado ou doutorado, {d(G["docente"]["regime"])}% atuam em regime integral ou parcial (não horista) e {d(G["docente"]["doutores"])}% são doutores. O dado descreve apenas os cursos avaliados.')
+FIGURE('fig_docente_infra.png', 'Figura 6.2 — Corpo docente (% nos cursos avaliados) e dimensões do CPC (escala 1–6). Fonte: ENADE/CPC 2023.', width_mm=160)
+pf = G['perfil']
+P(f'Nas dimensões avaliadas pelos estudantes no Conceito Preliminar de Curso, a organização didático-pedagógica ({d(G["infra"]["didatico"], 2)}) e a infraestrutura física ({d(G["infra"]["infraestrutura"], 2)}) pontuam bem acima do meio da escala 1–6; a oportunidade de ampliação da formação ({d(G["infra"]["oportunidade"], 2)}) é a dimensão relativamente mais fraca. O perfil dos ingressantes, apurado pelo Censo 2025, é majoritariamente feminino ({d(pf["pct_mulheres"])}%), com presença relevante de pretos, pardos ou indígenas entre quem declarou cor ({d(pf["pct_ppi"])}%), e {d(pf["pct_noturno"])}% das vagas com turno informado são noturnas — compatível com um público que concilia trabalho e estudo. FIES e PROUNI alcançam {d(pf["pct_financiamento"])}% dos ingressantes. Ressalva: o INEP suprime os recortes nos polos; sexo é conhecido para {d(pf["cobertura_sexo"])}% dos ingressantes, e cor e financiamento para apenas {d(pf["cobertura_cor"])}%, que retratam sobretudo o presencial.')
+FIGURE('fig_perfil_discente.png', 'Figura 6.3 — Perfil dos ingressantes e turno das vagas. Fonte: Censo INEP 2025.', width_mm=140)
 
 PART('Parte III — As dimensões analíticas', 'A fotografia ganha profundidade quando se acrescentam o tempo, o espaço, a demografia e a comparação interestadual.')
 
 CHAP('7', 'A dimensão temporal: série histórica')
 P('O diagnóstico cadastral é uma fotografia; a política pública, porém, precisa do filme. Reconstruindo as datas de criação contidas no e-MEC, a edição original recompôs a trajetória da oferta ao longo de duas décadas: uma onda de expansão concentrada entre 2017 e 2024, majoritariamente por educação a distância, seguida de um refluxo regulatório — a Portaria MEC nº 2.041/2023 suspendeu o credenciamento de EaD em cursos de saúde, e o repique de 2025 correspondeu a uma nova geração de cursos rotulados "semipresenciais".')
-FIGURE('fig_serie.png', 'Figura 7.1 — Série histórica de inscritos ativos no CRF-GO, com projeção 2030. Fonte: CRF-GO.', width_mm=140)
-P('Essa leitura temporal, apoiada no cadastro e-MEC (que registra a data de criação por curso), permanece válida como retrato do movimento regulatório e cadastral — não é substituída pelo Censo, que é uma fotografia anual sem série própria de datas de autorização. O que a comparação com o Censo 2024 acrescenta é uma advertência de leitura: a "recomposição para semipresencial" identificada no cadastro ainda não se traduz, no ano-base do Censo, em predominância de vagas EaD — a oferta efetivamente medida em 2024 seguia 81,5% presencial (Cap. 4). As duas leituras não se contradizem: descrevem, uma, o fluxo de novos registros cadastrais (onde a semipresencialidade cresce), e outra, o estoque de vagas efetivamente ofertadas no ano-base (onde o presencial ainda domina). A convergência entre elas é, ela própria, uma variável a monitorar nas próximas edições.')
-P('Essa leitura temporal tem uma consequência analítica importante: o estoque de vagas "presenciais" predominante em 2024 é, em grande parte, anterior à onda EaD/semipresencial mais recente — o que ajuda a explicar por que a qualidade aferida (Cap. 6) ainda reflete um perfil majoritariamente presencial, mesmo com o vácuo avaliativo elevado. Qualquer política que se baseie apenas na fotografia cadastral mais recente, sem a base censitária, arrisca superestimar a magnitude da migração para EaD já concluída.')
+FIGURE('fig_serie.png', 'Figura 7.1 — Inscritos ativos no CRF-GO, com projeção 2030. Fonte: CRF-GO.', width_mm=140)
+P(f'O Censo 2025 registra o desfecho desse movimento. A EaD, que declarava {n(G24["vagas"]["ead"])} vagas sediadas em Goiás em 2024, não tem curso em atividade em 2025; {n(G["vagas_em_extincao"])} vagas EaD constam em cursos em extinção. O semipresencial estreia como categoria com {n(VS)} vagas sediadas no estado e {G["polos_ativos"]} polos em {G["polos_ativos_municipios"]} municípios (somadas as instituições de fora). A EaD foi encerrada, não cresceu. As vagas dos dois anos não são comparáveis (Quadro 2.2).')
+P(f'A extinção é da oferta, não dos estudantes: os cursos EaD ainda somavam {n(MM["ead"])} matrículas em Goiás em 2025 (em 2024, {n(G24["matriculas_por_modalidade"]["ead"])}), e os polos de cursos em extinção estavam em {G["polos_extincao_municipios"]} municípios. Acompanhar a conclusão dessas turmas, e a prática presencial que lhes cabe, é uma tarefa dos próximos anos.')
 
 CHAP('8', 'A dimensão espacial: atlas geoespacial')
-P('Geocodificando as 67 IES sobre a malha municipal oficial do IBGE e cruzando com as 18 regiões de saúde da SES-GO, obtém-se um mapa mais fino do que a estimativa por geocodificação de nomes de instituição usada na edição original.')
-FIGURE('fig_mapa_oferta.png', 'Mapa 8.1 — Vagas autorizadas por município, Goiás (246 municípios). Fonte: Censo INEP 2024/IBGE.', width_mm=130)
-QUOTE('A oferta chegou a mais território do que o cadastro sugeria: 75 municípios têm oferta presencial (30,5% dos 246), ante 15 na leitura e-MEC — mas 171 (69,5%) seguem como desertos formativos, e a capital ainda concentra quase metade da oferta presencial.')
-P('Goiânia responde por 3.456 das 7.247 vagas presenciais do estado (47,7%). É concentração real, mas bem menor do que os 82,8% da leitura cadastral original — que somava vagas EaD atribuídas à capital como se fossem presenciais e ignorava as instituições fora do recorte "curso ativo". Os cinco municípios seguintes por volume de vagas — Anápolis (790), Trindade (443), Novo Gama (420), Valparaíso de Goiás (316) e Aparecida de Goiânia (257) — somam 2.226 vagas, ou 30,7% da oferta presencial fora da capital.')
-TABLE('Quadro 8.1 — Cobertura formadora por região de saúde (SES-GO)', [
- ['Região de saúde', 'Macrorregião', 'Municípios c/ oferta', 'Vagas'],
- ['Central', 'Centro-Oeste', '7 de 26', '4.002'],
- ['Entorno Sul', 'Nordeste', '7 de 7', '838'],
- ['Pireneus', 'Centro Norte', '4 de 10', '790'],
- ['Centro Sul', 'Centro Sudeste', '8 de 25', '257'],
- ['Sul', 'Centro Sudeste', '3 de 12', '245'],
- ['Rio Vermelho', 'Centro-Oeste', '7 de 17', '0*'],
-], note='*Rio Vermelho tem 7 municípios com curso/matrícula ativa, mas nenhuma vaga nova autorizada no ciclo 2024. Fonte: Censo INEP 2024 cruzado com o Plano Diretor de Regionalização da SES-GO (18 regiões de saúde), Observatório Nacional. Quadro completo (18 regiões) no painel interativo.')
-FIGURE('fig_regioes_saude.png', 'Figura 8.1 — Vagas autorizadas por região de saúde (SES-GO), 18 regiões. Fonte: Censo INEP 2024 / SES-GO.', width_mm=155)
-P('Um achado central: a região de saúde Entorno Sul (7 municípios, na divisa com o Distrito Federal) tem cobertura formadora completa — todos os seus municípios ofertam o curso —, enquanto regiões inteiras do Centro Norte e do Nordeste goiano (Norte, São Patrício II, Nordeste I) têm oferta pontual ou nula. A oferta segue, portanto, a lógica de mercado — proximidade da metrópole de Brasília e da capital estadual —, não a distribuição da necessidade assistencial, tema retomado no Capítulo 11.')
-P('Um achado que a leitura anterior não podia captar: 56 municípios são atendidos exclusivamente por polos de EaD, sem qualquer curso presencial — situação que exige atenção redobrada à verificação da prática presencial exigida por essa modalidade.')
-TABLE('Quadro 8.2 — Os 75 municípios com curso e/ou matrícula ativa (Censo INEP 2024)', [
- ['Município', 'Vagas', 'Cursos', 'IES', 'Matrículas'],
- ['Goiânia', '3.456', '39', '34', '2.972'],
- ['Anápolis', '790', '17', '17', '1.903'],
- ['Trindade', '443', '7', '7', '228'],
- ['Novo Gama', '420', '6', '6', '78'],
- ['Valparaíso de Goiás', '316', '14', '13', '576'],
- ['Aparecida de Goiânia', '257', '11', '11', '509'],
- ['Itumbiara', '245', '7', '7', '286'],
- ['Quirinópolis', '200', '4', '4', '31'],
- ['Porangatu', '165', '5', '5', '151'],
- ['Rio Verde', '150', '8', '8', '173'],
- ['Caldas Novas', '120', '7', '7', '176'],
- ['São Luís de Montes Belos', '120', '3', '3', '139'],
- ['Ceres', '110', '4', '4', '112'],
- ['Mineiros', '105', '3', '3', '76'],
- ['Inhumas', '103', '6', '6', '119'],
- ['Luziânia', '102', '7', '7', '137'],
- ['Formosa', '50', '7', '7', '166'],
- ['Iporá', '50', '2', '2', '61'],
- ['Uruaçu', '45', '5', '5', '85'],
- ['Águas Lindas de Goiás', '0*', '7', '7', '83'],
- ['Acreúna', '0*', '1', '1', '10'],
- ['Alexânia', '0*', '3', '3', '13'],
- ['Alto Paraíso de Goiás', '0*', '1', '1', '13'],
- ['Anicuns', '0*', '1', '1', '5'],
- ['Aruanã', '0*', '1', '1', '4'],
- ['Barro Alto', '0*', '1', '1', '0'],
- ['Bela Vista de Goiás', '0*', '2', '2', '10'],
- ['Campinorte', '0*', '1', '1', '0'],
- ['Campos Belos', '0*', '2', '2', '27'],
- ['Catalão', '0*', '6', '6', '107'],
- ['Cavalcante', '0*', '1', '1', '0'],
- ['Caçu', '0*', '1', '1', '0'],
- ['Cidade Ocidental', '0*', '5', '5', '18'],
- ['Cristalina', '0*', '3', '3', '23'],
- ['Crixás', '0*', '1', '1', '3'],
- ['Damianópolis', '0*', '1', '1', '1'],
- ['Edéia', '0*', '1', '1', '12'],
- ['Flores de Goiás', '0*', '1', '1', '2'],
- ['Goianira', '0*', '3', '3', '4'],
- ['Goianápolis', '0*', '1', '1', '1'],
- ['Goianésia', '0*', '4', '4', '65'],
- ['Goiatuba', '0*', '2', '2', '9'],
- ['Goiás', '0*', '2', '2', '13'],
- ['Guapó', '0*', '1', '1', '2'],
- ['Hidrolândia', '0*', '1', '1', '2'],
- ['Ipameri', '0*', '1', '1', '5'],
- ['Itaberaí', '0*', '4', '4', '28'],
- ['Itapaci', '0*', '1', '1', '1'],
- ['Itapuranga', '0*', '1', '1', '111'],
- ['Jaraguá', '0*', '1', '1', '5'],
- ['Jataí', '0*', '5', '5', '40'],
- ['Jussara', '0*', '1', '1', '9'],
- ['Mambaí', '0*', '1', '1', '1'],
- ['Minaçu', '0*', '2', '2', '5'],
- ['Morrinhos', '0*', '3', '3', '109'],
- ['Mozarlândia', '0*', '1', '1', '1'],
- ['Nerópolis', '0*', '2', '2', '6'],
- ['Niquelândia', '0*', '1', '1', '12'],
- ['Nova Crixás', '0*', '1', '1', '25'],
- ['Orizona', '0*', '1', '1', '1'],
- ['Padre Bernardo', '0*', '2', '2', '10'],
- ['Palmeiras de Goiás', '0*', '1', '1', '5'],
- ['Piracanjuba', '0*', '1', '1', '0'],
- ['Pirenópolis', '0*', '1', '1', '1'],
- ['Pires do Rio', '0*', '2', '2', '8'],
- ['Planaltina', '0*', '8', '8', '116'],
- ['Posse', '0*', '3', '3', '86'],
- ['Santa Helena de Goiás', '0*', '3', '3', '12'],
- ['Santa Terezinha de Goiás', '0*', '2', '2', '145'],
- ['Santo Antônio do Descoberto', '0*', '3', '3', '22'],
- ['Senador Canedo', '0*', '5', '5', '64'],
- ['Simolândia', '0*', '1', '1', '11'],
- ['São Domingos', '0*', '1', '1', '1'],
- ['São Miguel do Araguaia', '0*', '1', '1', '17'],
- ['Vianópolis', '0*', '1', '1', '14'],
-], note='*Município com curso e/ou matrícula ativa, mas sem vaga nova autorizada no ciclo Censo 2024 (mesma leitura da nota do Quadro 8.1). Fonte: Censo INEP 2024, Observatório Nacional da Formação Farmacêutica. Ordenado por vagas decrescente. Os 171 municípios remanescentes (69,5% do estado) não têm nenhum registro de curso ou matrícula — desertos formativos completos.')
+P('Distribuindo a oferta pela malha municipal do IBGE e pelas 18 regiões de saúde da SES-GO, obtém-se o mapa da formação ativa e daquilo que está em extinção.')
+FIGURE('fig_mapa_oferta.png', 'Mapa 8.1 — Oferta de Farmácia por município, Goiás (246 municípios). Fonte: Censo INEP 2025/IBGE.', width_mm=130)
+QUOTE(f'A oferta ativa alcança {G["municipios_ativos"]} municípios ({PCT(G["municipios_ativos"], 246)}% dos 246): {G["municipios_presencial"]} com curso presencial e {SO_POLO} só com polo semipresencial. Os outros {DES} não têm oferta ativa, e a capital concentra mais da metade das vagas presenciais.')
+cinco = ', '.join(f'{m} ({n(v)})' for m, v in TOP5_MUN[:-1]) + f' e {TOP5_MUN[-1][0]} ({n(TOP5_MUN[-1][1])})'
+P(f'Goiânia responde por {n(G["goiania_vagas"])} das {n(VP)} vagas presenciais do estado ({d(G["goiania_pct"])}%). Os cinco municípios seguintes em volume — {cinco} — somam {n(SOMA5_MUN)} vagas, {PCT(SOMA5_MUN, VP)}% do total presencial.')
+regs = sorted(REG.items(), key=lambda kv: -kv[1]['vagas'])[:5] + [('Rio Vermelho', REG['Rio Vermelho']), ('Nordeste II', REG['Nordeste II'])]
+TABLE('Quadro 8.1 — Cobertura formadora por região de saúde (SES-GO)',
+      [['Região de saúde', 'Macrorregião', 'Municípios c/ oferta ativa', 'Vagas presenciais']] +
+      [[nome, r['macrorregiao'], f'{r["municipios_oferta"]} de {r["municipios_total"]}', n(r['vagas']) + ('*' if not r['vagas'] else '')] for nome, r in regs],
+      note='*Sem curso presencial: a oferta ativa, quando há, é polo semipresencial, cuja vaga é contada na sede. Fonte: Censo INEP 2025 cruzado com o Plano Diretor de Regionalização da SES-GO (18 regiões). Quadro completo no painel interativo.')
+FIGURE('fig_regioes_saude.png', 'Figura 8.1 — Vagas presenciais ativas por região de saúde (SES-GO), 18 regiões. Fonte: Censo INEP 2025 / SES-GO.', width_mm=155)
+es = REG['Entorno Sul']
+P(f'Um achado central: a região Central, da capital, reúne {PCT(REG["Central"]["vagas"], VP)}% das vagas presenciais, enquanto Nordeste I, Nordeste II, Rio Vermelho e São Patrício II não têm curso presencial, e Nordeste II não tem oferta ativa alguma. A região Entorno Sul, que em 2024 tinha registro em todos os seus {es["municipios_total"]} municípios (em boa parte por polos EaD), tem oferta ativa em {es["municipios_oferta"]}. A oferta segue, portanto, a lógica de mercado — proximidade da capital estadual e de Brasília —, não a distribuição da necessidade assistencial, tema retomado no Capítulo 11.')
+P(f'Há {SO_POLO} municípios atendidos apenas por polo semipresencial, sem curso presencial — situação que exige atenção redobrada à verificação da prática presencial obrigatória — e {G["municipios_so_extincao"]} em que resta apenas registro de curso em extinção.')
+
+
+def _situacao(m):
+    return 'Presencial' if m['presencial'] else ('Polo semipresencial' if m['ativo'] else 'Só em extinção')
+
+
+muns = sorted(DATA['municipios_detalhe'].values(), key=lambda m: (-m['vagas'], not m['presencial'], not m['ativo'], m['nome']))
+TABLE(f'Quadro 8.2 — Os {len(muns)} municípios com registro de curso ou matrícula (Censo INEP 2025)',
+      [['Município', 'Situação', 'Vagas', 'Cursos', 'IES', 'Matrículas']] +
+      [[m['nome'], _situacao(m), n(m['vagas']), n(m['n_cursos']), n(m['n_ies']), n(m['matriculas'])] for m in muns],
+      note=f'Vagas: presenciais ativas. Cursos e IES: só a oferta ativa (cursos presenciais e polos). Matrículas: todas, inclusive em cursos em extinção. Os {G["desertos_registro"]} municípios restantes não têm nenhum registro. Fonte: Censo INEP 2025.',
+      widths=[0.34, 0.24, 0.10, 0.10, 0.08, 0.14])
 
 CHAP('9', 'Demografia farmacêutica')
-P('Este capítulo permanece apoiado no CNES e no cadastro do CRF-GO, fontes não afetadas pela mudança de base do Censo INEP. Em maio de 2026, o CNES registrava 3.408 farmacêuticos em atividade no estado — 0,48 por mil habitantes (base populacional do Censo IBGE 2022). O CRF-GO, por sua vez, tinha 14.000 farmacêuticos inscritos em 2024, ante 10.484 em 2020 (~7,5% ao ano).')
-STAT4(['3.408', 'farmacêuticos em atividade (CNES)', '14.000', 'inscritos no CRF-GO (2024)'])
-P('O cruzamento com a nova base de vagas (Cap. 5) suaviza, mas não elimina, o sinal de saturação: as 8.887 vagas anuais equivalem a 2,6 vezes o contingente em atividade registrado no CNES — abaixo das 5,7 vezes da leitura e-MEC original (19.589 vagas), mas ainda um múltiplo expressivo para um fluxo anual sobre um estoque profissional. A distinção entre farmacêutico inscrito (todos os registrados, incluindo inativos) e farmacêutico em atividade (força de trabalho efetiva) permanece essencial: o mercado goiano já é volumoso, e o desafio se desloca da quantidade para a qualificação clínica e a distribuição territorial dos novos formados.')
+P(f'Este capítulo permanece apoiado no CNES e no cadastro do CRF-GO, fontes não afetadas pela mudança de Censo. Em maio de 2026, o CNES registrava {n(CNES)} farmacêuticos em atividade no estado — {d(CNES / POP_IBGE_2022 * 1000, 2)} por mil habitantes (base populacional do Censo IBGE 2022). O CRF-GO, por sua vez, tinha {n(INSCRITOS)} farmacêuticos inscritos em 2024, ante 10.484 em 2020 (~7,5% ao ano).')
+STAT4([n(CNES), 'farmacêuticos em atividade (CNES)', n(INSCRITOS), 'inscritos no CRF-GO (2024)'])
+P(f'O cruzamento com a base de vagas (Cap. 5) suaviza, mas não elimina, o sinal de saturação: as {n(VT)} vagas anuais equivalem a {RAZAO_CNES} vezes o contingente em atividade registrado no CNES — abaixo das 5,7 vezes da leitura e-MEC original (19.589 vagas), mas ainda um múltiplo expressivo para um fluxo anual sobre um estoque profissional. A distinção entre farmacêutico inscrito (todos os registrados, incluindo inativos) e farmacêutico em atividade (força de trabalho efetiva) permanece essencial: o mercado goiano já é volumoso, e o desafio se desloca da quantidade para a qualificação clínica e a distribuição territorial dos novos formados.')
 
 CHAP('10', 'Benchmark nacional')
-P('O Observatório Nacional da Formação Farmacêutica aplica, às 27 unidades da federação, o mesmo método consolidado neste diagnóstico estadual — o que permite, nesta edição, posicionar Goiás com precisão que a leitura e-MEC (comparável apenas de forma aproximada) não assegurava.')
-FIGURE('fig_centro_oeste.png', 'Figura 10.0 — Densidade formativa regional: Centro-Oeste × Brasil × Sudeste. Fonte: Censo INEP 2024/IBGE 2025.', width_mm=105)
+P('O Observatório Nacional da Formação Farmacêutica aplica às 27 unidades da federação o mesmo método deste diagnóstico estadual, o que permite posicionar Goiás.')
+FIGURE('fig_centro_oeste.png', f'Figura 10.0 — Densidade formativa agregada: Centro-Oeste × Brasil × Sudeste. Fonte: Censo INEP 2025/IBGE {G["pop_ano"]}.', width_mm=105)
 TABLE('Quadro 10.1 — Posição de Goiás entre as 27 UFs', [
- ['Indicador', 'Valor (GO)', 'Posição', 'Mediana/média nacional'],
- ['Densidade (vagas/100 mil hab.)', '119,7', '13º', '195,4 (média)'],
- ['ICT — concentração territorial', '0,586', '15º', '0,548 (mediana)'],
- ['IAF — adequação formativa', '30,0', '18º', '33,3 (mediana)'],
- ['ICON — cobertura assistencial', '2,7', '8º', '1,9 (mediana)'],
- ['CC/ENADE 2023', '2,48', '17º', '2,95 (Brasil, ponderado)'],
-], note='Fonte: Observatório Nacional da Formação Farmacêutica, Censo INEP 2024/ENADE-CPC 2023, extração 27/06/2026.')
-FIGURE('fig_densidade_uf.png', 'Figura 10.1 — Vagas por 100 mil habitantes, 27 UFs (Goiás em destaque). Fonte: Censo INEP 2024/IBGE 2025.', width_mm=155)
-P('Goiás é o 13º estado em densidade formativa (119,7 vagas por 100 mil habitantes), abaixo da média nacional (195,4) — posição consideravelmente mais modesta do que o "3º lugar" da leitura e-MEC original, que media cursos por milhão de habitantes (métrica distinta, não comparável ao ranking de vagas por habitante usado nas 27 UFs). Em concentração territorial (ICT), Goiás ocupa posição intermediária (15º, praticamente na mediana nacional de 0,548); em adequação formativa (IAF), fica abaixo da mediana (18º); em cobertura assistencial (ICON), tem desempenho relativamente melhor (8º), puxado pela capilaridade da Farmácia Popular frente ao número ainda modesto de municípios com curso.')
-P('Em qualidade aferida, Goiás permanece abaixo da média nacional em todos os indicadores disponíveis: CC/ENADE 2,48 contra 2,95 no Brasil (17º lugar); IDD 2,01 contra 2,21; CPC contínuo 2,69 contra 2,76. A leitura interestadual confirma, portanto, o achado qualitativo da edição original — Goiás forma com qualidade aferida abaixo da média nacional —, ainda que a magnitude precisa e o ranking de densidade tenham sido revistos por completo.')
+ ['Indicador', 'Valor (GO)', 'Posição', 'Referência nacional'],
+ ['Densidade (vagas/100 mil hab.)', d(G['densidade']), f'{R["vagas_por_100k"]["posicao"]}º', f'{d(BR["densidade"])} (Brasil)'],
+ ['ICT — concentração territorial', d(UGO['ICT'], 3), f'{R["ICT"]["posicao"]}º', f'{d(R["ICT"]["mediana"], 3)} (mediana)'],
+ ['IAF — adequação formativa', d(UGO['IAF']), f'{R["IAF"]["posicao"]}º', f'{d(R["IAF"]["mediana"])} (mediana)'],
+ ['ICON — cobertura assistencial', d(UGO['ICON']), f'{R["ICON"]["posicao"]}º', f'{d(R["ICON"]["mediana"])} (mediana)'],
+ ['Conceito ENADE 2023', d(UGO['CC'], 2), f'{R["CC"]["posicao"]}º', f'{d(BR["CC"], 2)} (Brasil, ponderado)'],
+], note=f'Fonte: Censo INEP 2025/ENADE-CPC 2023, definições do Observatório Nacional. No ICT e na densidade, a 1ª posição é o menor ICT e a maior densidade.')
+TABLE('Quadro 10.2 — Quanto a definição altera três índices', [
+ ['Índice e definição alternativa', 'Valor (GO)', 'Posição', 'Mediana'],
+ [f'ICT só com municípios de oferta ativa ({G["municipios_ativos"]}, e não {G["municipios_registro"]})', d(UGO['ICT_ativos'], 3), f'{R["ICT_ativos"]["posicao"]}º', d(R['ICT_ativos']['mediana'], 3)],
+ ['ICON só com municípios de oferta ativa', d(UGO['ICON_ativos']), f'{R["ICON_ativos"]["posicao"]}º', d(R['ICON_ativos']['mediana'])],
+ ['IAF com vagas dos cursos avaliados (e não concluintes participantes)', d(UGO['IAF_vagas']), f'{R["IAF_vagas"]["posicao"]}º', d(R['IAF_vagas']['mediana'])],
+], note='Calculados pelo mesmo código para as 27 UFs. Não substituem os valores do Observatório Nacional enquanto a definição não for revista na origem.', widths=[0.55, 0.15, 0.13, 0.17])
+FIGURE('fig_densidade_uf.png', f'Figura 10.1 — Vagas ativas por 100 mil habitantes, 27 UFs (Goiás em destaque). Fonte: Censo INEP 2025/IBGE {G["pop_ano"]}.', width_mm=155)
+P(f'Goiás é o {R["vagas_por_100k"]["posicao"]}º estado em densidade formativa ({d(G["densidade"])} vagas por 100 mil habitantes), acima da densidade nacional ({d(BR["densidade"])}) e da média simples das UFs ({d(BR["densidade_media_uf"])}). A mudança de posição em relação a 2024 (13º) não vem de crescimento: as vagas em Goiás diminuíram, e as do Brasil caíram muito mais, porque a EaD encerrada pesava mais em outros estados — e os dois anos, repita-se, não são comparáveis. Em concentração territorial (ICT), Goiás ocupa posição intermediária ({R["ICT"]["posicao"]}º), um pouco mais concentrado que a mediana; em adequação formativa (IAF), fica abaixo da mediana ({R["IAF"]["posicao"]}º); em cobertura assistencial (ICON), fica acima ({R["ICON"]["posicao"]}º), pela capilaridade da Farmácia Popular frente ao número de municípios com curso.')
+P(f'Em qualidade aferida, Goiás permanece abaixo da média nacional em todos os indicadores disponíveis: Conceito ENADE {d(UGO["CC"], 2)} contra {d(BR["CC"], 2)} ({R["CC"]["posicao"]}º lugar); IDD {d(UGO["IDD"], 2)} contra {d(BR["IDD"], 2)}; CPC contínuo {d(UGO["CPC"], 2)} contra {d(BR["CPC"], 2)}. A leitura interestadual confirma o achado qualitativo da edição original: Goiás forma com qualidade aferida abaixo da média nacional.')
 
 CHAP('11', 'Formação e necessidade de saúde')
-P('O ICON mediano nacional (1,9) já situava Goiás em posição relativamente favorável (ICON = 2,7, 8º lugar); esta edição pode, agora, decompor esse indicador por região de saúde, algo que a estimativa por geocodificação da versão original não permitia.')
-P('A Farmácia Popular alcança 205 dos 246 municípios goianos — rede assistencial capilarizada, presente em 2,7 municípios para cada município com curso de Farmácia. Entre os 171 desertos formativos, 76% já contam com Farmácia Popular — potencial concreto de ancoragem para estágios e para uma futura estratégia de interiorização da formação, sem esperar a abertura de novos cursos.')
-STAT4(['205/246', 'municípios com Farmácia Popular', '76%', 'dos desertos já têm Farmácia Popular'])
-P('O cruzamento por região de saúde (Quadro 8.1) mostra que a formação segue a lógica de mercado — proximidade da capital e da metrópole de Brasília —, e não a distribuição da necessidade assistencial pelas 18 regiões. A região Entorno Sul, com cobertura formadora completa, é também uma das mais próximas do Distrito Federal; regiões mais distantes e mais dependentes do SUS, como Norte e Nordeste II, têm oferta pontual ou nula. Detalhar essa necessidade por estabelecimento de saúde (CNES por município) permanece como extração pendente, registrada no Apêndice A7.')
+P(f'O ICON de Goiás ({d(UGO["ICON"])}, {R["ICON"]["posicao"]}º lugar) está acima da mediana nacional ({d(R["ICON"]["mediana"])}). A leitura por região de saúde mostra o que o índice agregado esconde.')
+P(f'A Farmácia Popular alcança {G["municipios_fp"]} dos 246 municípios goianos (out/2026) — rede assistencial capilarizada. Entre os {DES} municípios sem oferta ativa, {DES_FP}% já contavam com Farmácia Popular (lista de jun/2026) — potencial concreto de ancoragem para estágios e para uma futura estratégia de interiorização da formação, sem esperar a abertura de novos cursos.')
+STAT4([f'{G["municipios_fp"]}/246', 'municípios com Farmácia Popular', DES_FP + '%', 'dos municípios sem oferta ativa têm Farmácia Popular'])
+P('O cruzamento por região de saúde (Quadro 8.1) mostra que a formação segue a lógica de mercado — proximidade da capital e da metrópole de Brasília —, e não a distribuição da necessidade assistencial pelas 18 regiões. Regiões mais distantes e mais dependentes do SUS, como Nordeste I e Nordeste II, não têm curso presencial. Detalhar essa necessidade por estabelecimento de saúde (CNES por município) permanece como extração pendente, registrada no Apêndice A7.')
 
 PART('Parte IV — O horizonte', 'Da fotografia territorial à comparação internacional e à extrapolação de cenários — o que esperar adiante.')
 
@@ -289,45 +253,45 @@ CHAP('12', 'O debate internacional')
 P('Este capítulo, apoiado em literatura regulatória internacional (ACPE, GPhC, FIP/OMS) e não em dados estaduais, permanece integralmente válido nesta edição. Nenhum grande regulador de referência internacional admite formação em Farmácia integralmente a distância: todos exigem prática presencial supervisionada, verificável e vinculada a campos de estágio credenciados. O Índice de Alinhamento com o Padrão Internacional (IAPI) de Goiás é 0,60 — alinhamento moderado, puxado pela vedação normativa recente (Decreto nº 12.456/2025), mas ainda limitado pela fragilidade da verificação da prática.')
 
 CHAP('13', 'Cenários 2024–2050')
-P('As projeções de inscritos no CRF-GO permanecem inalteradas nesta edição, por serem construídas sobre a série histórica de registro profissional (CRF-GO), não sobre a base e-MEC/Censo de vagas autorizadas. Partindo de 14.000 inscritos em 2024, três cenários de crescimento anual (3%, 5% e 7%) projetam, respectivamente, 16.700, 20.100 e 21.000 inscritos em 2030 — chegando, em 2050, a um intervalo entre 30.100 (cenário contido) e 81.300 (cenário expansionista).')
+P('As projeções de inscritos no CRF-GO permanecem inalteradas nesta edição, por serem construídas sobre a série histórica de registro profissional (CRF-GO), não sobre o Censo. Partindo de 14.000 inscritos em 2024, três cenários de crescimento anual (3%, 5% e 7%) projetam, respectivamente, 16.700, 20.100 e 21.000 inscritos em 2030 — chegando, em 2050, a um intervalo entre 30.100 (cenário contido) e 81.300 (cenário expansionista).')
 FIGURE('fig_cenarios.png', 'Figura 13.1 — Cenários de crescimento de inscritos no CRF-GO, 2024–2050. Fonte: CRF-GO (projeção).', width_mm=150)
 P('São projeções (cenário), não dados observados: extrapolações de premissas explícitas sobre a base de 2024, não previsões. O leitor deve tomá-las como referência de ordem de grandeza para o planejamento, não como meta.')
 
 CHAP('14', 'Marco legal')
-P('Sob o Decreto nº 12.456/2025, a Farmácia não pode mais ser ofertada integralmente a distância; o único formato não presencial admitido é o semipresencial, com piso de presencialidade obrigatório. É exatamente sobre a fração da oferta que ainda não foi submetida a ciclo avaliativo — 90,6% das vagas nesta edição — que devem recair as exigências de qualidade prévia, convertendo a expansão recente de aposta regulatória em qualidade verificada. O antecedente histórico permanece o mesmo da edição original: a proposta original das Diretrizes Curriculares de 2017 chegou a esboçar restrições à EaD em Farmácia, retiradas do texto final; o país levou quase uma década para retomar essa restrição, agora pelo Decreto de 2025.')
+P(f'Sob o Decreto nº 12.456/2025, a Farmácia não pode mais ser ofertada integralmente a distância; o único formato não presencial admitido é o semipresencial, com piso de presencialidade obrigatório. É exatamente sobre a oferta que ainda não foi submetida a ciclo avaliativo — {SEM}% das vagas, entre elas todas as semipresenciais — que devem recair as exigências de qualidade prévia, convertendo a expansão recente de aposta regulatória em qualidade verificada. O antecedente histórico permanece o mesmo da edição original: a proposta original das Diretrizes Curriculares de 2017 chegou a esboçar restrições à EaD em Farmácia, retiradas do texto final; o país levou quase uma década para retomar essa restrição, agora pelo Decreto de 2025.')
 
-PART('Parte V — Síntese e proposições', 'Do diagnóstico revisado às recomendações — o que fazer com o que os dados, agora comparáveis nacionalmente, mostram.')
+PART('Parte V — Síntese e proposições', 'Do diagnóstico atualizado às recomendações — o que fazer com o que os dados, comparáveis nacionalmente, mostram.')
 
 CHAP('15', 'Síntese: SWOT e achados')
 H2('Forças')
-LI('Mercado pulverizado e competitivo (HHI 0,062; 67 IES sob 35 mantenedoras) — baixo risco de dependência de poucos grandes players.')
-LI('Predominância presencial (81,5% das vagas) — favorece a verificação de prática exigida pelo novo marco regulatório.')
-LI('Cobertura assistencial relativamente boa (ICON 2,7, 8º lugar entre 27 UFs) — Farmácia Popular presente em 205 municípios.')
+LI(f'Mercado pulverizado e competitivo (HHI {d(G["HHI"], 3)}; {G["ies_com_vaga"]} IES com vagas sob {G["mantenedoras"]} mantenedoras) — baixo risco de dependência de poucos grandes grupos.')
+LI(f'Predominância presencial ({PCT(VP, VT)}% das vagas ativas) — favorece a verificação de prática exigida pelo novo marco regulatório.')
+LI(f'Cobertura assistencial acima da mediana (ICON {d(UGO["ICON"])}, {R["ICON"]["posicao"]}º lugar entre 27 UFs) — Farmácia Popular presente em {G["municipios_fp"]} municípios.')
 H2('Fraquezas')
-LI('Vácuo avaliativo severo: 90,6% das vagas sem ciclo ENADE 2023 concluído.')
-LI('Qualidade aferida abaixo da média nacional em todos os indicadores disponíveis (CC/ENADE, IDD, CPC).')
-LI('Adequação formativa (IAF) abaixo da mediana nacional (18º lugar de 27).')
+LI(f'Avaliação incompleta: {SEM}% das vagas em cursos sem resultado no ENADE 2023, incluindo todo o semipresencial.')
+LI('Qualidade aferida abaixo da média nacional em todos os indicadores disponíveis (ENADE, IDD, CPC).')
+LI(f'Adequação formativa (IAF) abaixo da mediana nacional ({R["IAF"]["posicao"]}º lugar de 27).')
 H2('Oportunidades')
-LI('171 desertos formativos, dos quais 76% já têm Farmácia Popular — campo de prática e interiorização sem esperar novos cursos.')
-LI('Decreto nº 12.456/2025 cria janela regulatória para exigir qualidade prévia da oferta semipresencial ainda em expansão.')
+LI(f'{DES} municípios sem oferta ativa, {DES_FP}% deles já com Farmácia Popular — campo de prática e interiorização sem esperar novos cursos.')
+LI('Decreto nº 12.456/2025 cria janela regulatória para exigir qualidade prévia da oferta semipresencial.')
 H2('Ameaças')
-LI('Recomposição cadastral para semipresencial (Cap. 7) pode repetir, na próxima leitura censitária, o padrão de baixa verificação hoje concentrado nos cursos mais novos.')
-LI('Concentração ainda relevante em Goiânia (47,7% da oferta presencial) mantém pressão sobre infraestrutura de estágio na capital.')
-STAT4(['90,6%', 'Vácuo avaliativo — achado central', '47,7%', 'Concentração em Goiânia'])
+LI(f'Expansão do semipresencial antes de qualquer avaliação: em 2025 já são {n(VS)} vagas em um único curso sediado no estado.')
+LI(f'Concentração em Goiânia ({d(G["goiania_pct"])}% das vagas presenciais) mantém pressão sobre a infraestrutura de estágio na capital.')
+STAT4([SEM + '%', 'Vagas sem resultado no ENADE 2023', d(G['goiania_pct']) + '%', 'Concentração em Goiânia'])
 
 CHAP('16', 'Proposições para a nova DCN')
-P('Seis proposições, detalhadas em linguagem de minuta no Anexo I, derivam diretamente do diagnóstico revisado:')
+P('Seis proposições, detalhadas em linguagem de minuta no Anexo I, derivam diretamente do diagnóstico:')
 LI('Carga horária prática em todas as modalidades — vedada substituição integral por atividades a distância.')
 LI('Núcleo de competências clínicas obrigatório, orientado ao SUS (74% da população goiana é SUS-dependente).')
-LI('Garantia de qualidade prévia na oferta semipresencial — condicionar autorização à infraestrutura de prática e a processos de avaliação verificáveis, já que 90,6% das vagas atuais seguem sem ciclo ENADE concluído.')
+LI('Garantia de qualidade prévia na oferta semipresencial — condicionar autorização à infraestrutura de prática e a processos de avaliação verificáveis, já que a oferta semipresencial ainda não tem nenhum resultado de ENADE.')
 LI('Competências em tecnologia, dados e inovação no currículo.')
-LI('Extensão e integração territorial com o SUS, priorizando os 171 municípios sem curso — 76% dos quais já contam com Farmácia Popular como ponto de ancoragem.')
+LI(f'Extensão e integração territorial com o SUS, priorizando os {DES} municípios sem oferta ativa — {DES_FP}% dos quais já contam com Farmácia Popular como ponto de ancoragem.')
 LI('Avaliação por competências (OSCE/OSPE, portfólios), complementando os instrumentos cognitivos tradicionais.')
 
 CHAP('17', 'Plano estratégico do CRF-GO')
-LI('Monitorar. Painel público de vagas, modalidade e avaliação por território (município e região de saúde), com cadência semestral, usando esta mesma base Censo INEP/ENADE como referência.')
-LI('Incidir. Levar as evidências revisadas à revisão da DCN e às audiências do CNE/MEC, com o quadro comparativo interestadual (Cap. 10) como argumento de posicionamento nacional.')
+LI('Monitorar. Painel público de vagas, modalidade, situação do curso e avaliação por território (município e região de saúde), com cadência semestral, usando esta mesma base Censo INEP/ENADE como referência.')
+LI('Incidir. Levar as evidências à revisão da DCN e às audiências do CNE/MEC, com o quadro comparativo interestadual (Cap. 10) como argumento de posicionamento nacional.')
 LI('Verificar. Articular com a SES-GO a integração dos microdados municipais de saúde (CNES por estabelecimento) às 18 regiões de saúde já incorporadas a este estudo (Cap. 8 e 11).')
 
 CHAP('18', 'Conclusão')
-P('A formação farmacêutica em Goiás, lida agora sobre a mesma base censitária aplicada às 27 unidades da federação, confirma o essencial do diagnóstico original — concentração territorial relevante na capital e um vácuo avaliativo que atinge a maior parte da oferta —, mas revê substancialmente sua magnitude e, num ponto decisivo, sua direção: a oferta é predominantemente presencial, não semipresencial, no ano-base do Censo 2024. Essa correção não enfraquece a agenda de qualificação proposta neste estudo; ao contrário, a torna mais urgente, porque mostra que mesmo a oferta presencial estabelecida ainda carece, em 90,6% das vagas, de verificação externa de qualidade. O convite permanece o mesmo: tratar a formação farmacêutica como infraestrutura do sistema de saúde, medi-la com o rigor que essa função exige, e atualizar a leitura a cada novo ciclo de dados — no painel interativo do CRF-GO e no Observatório Nacional da Formação Farmacêutica.')
+P(f'A formação farmacêutica em Goiás, lida sobre o Censo da Educação Superior 2025, mantém o essencial do diagnóstico — concentração na capital, qualidade aferida abaixo da média nacional e uma parte da oferta sem verificação externa. Mudam duas coisas. A primeira é do país: a EaD deixou de ser capacidade, e o semipresencial passou a ser medido, ainda sem avaliação. A segunda é deste estudo: a parcela de vagas sem resultado no ENADE é de {SEM}%, e não os 90,6% antes informados. A correção reduz a dimensão do problema, mas não o resolve, e indica onde ele está: nos cursos ainda não avaliados e no formato que substituiu a EaD. O convite permanece o mesmo: tratar a formação farmacêutica como infraestrutura do sistema de saúde, medi-la com o rigor que essa função exige, e atualizar a leitura a cada novo ciclo de dados — no painel interativo do CRF-GO e no Observatório Nacional da Formação Farmacêutica.')

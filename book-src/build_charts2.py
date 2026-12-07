@@ -64,7 +64,7 @@ def fig_situacao():
 def fig_avaliacao():
     d = D['avaliacao']
     fig, ax = plt.subplots()
-    donut_external(ax, d['labels'], d['valores'], [RED, GREEN])
+    donut_external(ax, ['sem resultado', 'com resultado'], d['valores'], [RED, GREEN])
     savefig(fig, 'avaliacao', 4.9, 3.1)
 
 # 3. Centro-Oeste x Brasil x Sudeste (bar)
@@ -100,7 +100,7 @@ def fig_cenarios():
     ax.set_xlim(anos[0] - 1, anos[-1] + 5)
     style_ax(ax, grid_axis='y')
     ax.legend(loc='upper left', frameon=False, fontsize=9)
-    ax.set_ylabel('Vagas anuais projetadas', fontsize=9, color=MUTE)
+    ax.set_ylabel('Inscritos no CRF-GO (projeção)', fontsize=9, color=MUTE)
     savefig(fig, 'cenarios', 6.2, 3.2)
 
 fig_situacao()
