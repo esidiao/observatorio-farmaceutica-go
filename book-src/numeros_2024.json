@@ -154,9 +154,10 @@
    "CPC": 1.862,
    "ICT": 0.6591,
    "ICON": 0.5,
-   "ICT_ativos": 0.6591,
-   "ICON_ativos": 0.5,
+   "ICT_registro": 0.6591,
+   "ICON_registro": 0.5,
    "IAF": 16.5,
+   "IAF_registro": 16.5,
    "IAF_vagas": 38.0
   },
   "AL": {
@@ -180,9 +181,10 @@
    "CPC": 2.962,
    "ICT": 0.7035,
    "ICON": 2.5,
-   "ICT_ativos": 0.7035,
-   "ICON_ativos": 2.5,
+   "ICT_registro": 0.7035,
+   "ICON_registro": 2.5,
    "IAF": 27.6,
+   "IAF_registro": 27.6,
    "IAF_vagas": 47.1
   },
   "AM": {
@@ -206,9 +208,10 @@
    "CPC": 2.336,
    "ICT": 0.6533,
    "ICON": 0.2,
-   "ICT_ativos": 0.6533,
-   "ICON_ativos": 0.2,
+   "ICT_registro": 0.6533,
+   "ICON_registro": 0.2,
    "IAF": 24.6,
+   "IAF_registro": 24.6,
    "IAF_vagas": 45.7
   },
   "AP": {
@@ -232,9 +235,10 @@
    "CPC": 2.433,
    "ICT": 0.75,
    "ICON": 0.5,
-   "ICT_ativos": 0.75,
-   "ICON_ativos": 0.5,
+   "ICT_registro": 0.75,
+   "ICON_registro": 0.5,
    "IAF": 28.5,
+   "IAF_registro": 28.5,
    "IAF_vagas": 38.2
   },
   "BA": {
@@ -258,9 +262,10 @@
    "CPC": 2.788,
    "ICT": 0.5482,
    "ICON": 2.2,
-   "ICT_ativos": 0.5482,
-   "ICON_ativos": 2.2,
+   "ICT_registro": 0.5482,
+   "ICON_registro": 2.2,
    "IAF": 36.1,
+   "IAF_registro": 36.1,
    "IAF_vagas": 58.9
   },
   "CE": {
@@ -284,9 +289,10 @@
    "CPC": 2.952,
    "ICT": 0.5356,
    "ICON": 1.6,
-   "ICT_ativos": 0.5356,
-   "ICON_ativos": 1.6,
+   "ICT_registro": 0.5356,
+   "ICON_registro": 1.6,
    "IAF": 34.5,
+   "IAF_registro": 34.5,
    "IAF_vagas": 59.3
   },
   "DF": {
@@ -310,9 +316,10 @@
    "CPC": 3.011,
    "ICT": 0.5,
    "ICON": 1.0,
-   "ICT_ativos": 0.5,
-   "ICON_ativos": 1.0,
+   "ICT_registro": 0.5,
+   "ICON_registro": 1.0,
    "IAF": 39.6,
+   "IAF_registro": 39.6,
    "IAF_vagas": 58.1
   },
   "ES": {
@@ -336,9 +343,10 @@
    "CPC": 3.34,
    "ICT": 0.4104,
    "ICON": 2.2,
-   "ICT_ativos": 0.4104,
-   "ICON_ativos": 2.2,
+   "ICT_registro": 0.4104,
+   "ICON_registro": 2.2,
    "IAF": 52.6,
+   "IAF_registro": 52.6,
    "IAF_vagas": 74.7
   },
   "GO": {
@@ -362,9 +370,10 @@
    "CPC": 2.69,
    "ICT": 0.586,
    "ICON": 2.7,
-   "ICT_ativos": 0.586,
-   "ICON_ativos": 2.7,
+   "ICT_registro": 0.586,
+   "ICON_registro": 2.7,
    "IAF": 30.0,
+   "IAF_registro": 30.0,
    "IAF_vagas": 53.7
   },
   "MA": {
@@ -388,9 +397,10 @@
    "CPC": 2.581,
    "ICT": 0.6567,
    "ICON": 1.4,
-   "ICT_ativos": 0.6567,
-   "ICON_ativos": 1.4,
+   "ICT_registro": 0.6567,
+   "ICON_registro": 1.4,
    "IAF": 24.1,
+   "IAF_registro": 24.1,
    "IAF_vagas": 43.9
   },
   "MG": {
@@ -414,9 +424,10 @@
    "CPC": 3.266,
    "ICT": 0.4523,
    "ICON": 2.9,
-   "ICT_ativos": 0.4523,
-   "ICON_ativos": 2.9,
+   "ICT_registro": 0.4523,
+   "ICON_registro": 2.9,
    "IAF": 46.6,
+   "IAF_registro": 46.6,
    "IAF_vagas": 67.1
   },
   "MS": {
@@ -440,9 +451,10 @@
    "CPC": 3.262,
    "ICT": 0.6718,
    "ICON": 1.6,
-   "ICT_ativos": 0.6718,
-   "ICON_ativos": 1.6,
+   "ICT_registro": 0.6718,
+   "ICON_registro": 1.6,
    "IAF": 28.1,
+   "IAF_registro": 28.1,
    "IAF_vagas": 57.8
   },
   "MT": {
@@ -466,9 +478,10 @@
    "CPC": 2.533,
    "ICT": 0.3647,
    "ICON": 1.4,
-   "ICT_ativos": 0.3647,
-   "ICON_ativos": 1.4,
+   "ICT_registro": 0.3647,
+   "ICON_registro": 1.4,
    "IAF": 33.9,
+   "IAF_registro": 33.9,
    "IAF_vagas": 54.0
   },
   "PA": {
@@ -492,9 +505,10 @@
    "CPC": 2.258,
    "ICT": 0.4196,
    "ICON": 0.8,
-   "ICT_ativos": 0.4196,
-   "ICON_ativos": 0.8,
+   "ICT_registro": 0.4196,
+   "ICON_registro": 0.8,
    "IAF": 34.0,
+   "IAF_registro": 34.0,
    "IAF_vagas": 48.8
   },
   "PB": {
@@ -518,9 +532,10 @@
    "CPC": 2.894,
    "ICT": 0.6631,
    "ICON": 5.9,
-   "ICT_ativos": 0.6631,
-   "ICON_ativos": 5.9,
+   "ICT_registro": 0.6631,
+   "ICON_registro": 5.9,
    "IAF": 33.3,
+   "IAF_registro": 33.3,
    "IAF_vagas": 57.1
   },
   "PE": {
@@ -544,9 +559,10 @@
    "CPC": 2.2,
    "ICT": 0.4968,
    "ICON": 1.9,
-   "ICT_ativos": 0.4968,
-   "ICON_ativos": 1.9,
+   "ICT_registro": 0.4968,
+   "ICON_registro": 1.9,
    "IAF": 31.5,
+   "IAF_registro": 31.5,
    "IAF_vagas": 51.2
   },
   "PI": {
@@ -570,9 +586,10 @@
    "CPC": 2.657,
    "ICT": 0.7862,
    "ICON": 3.7,
-   "ICT_ativos": 0.7862,
-   "ICON_ativos": 3.7,
+   "ICT_registro": 0.7862,
+   "ICON_registro": 3.7,
    "IAF": 22.4,
+   "IAF_registro": 22.4,
    "IAF_vagas": 43.6
   },
   "PR": {
@@ -596,9 +613,10 @@
    "CPC": 2.88,
    "ICT": 0.411,
    "ICON": 1.8,
-   "ICT_ativos": 0.411,
-   "ICON_ativos": 1.8,
+   "ICT_registro": 0.411,
+   "ICON_registro": 1.8,
    "IAF": 55.7,
+   "IAF_registro": 55.7,
    "IAF_vagas": 65.7
   },
   "RJ": {
@@ -622,9 +640,10 @@
    "CPC": 2.61,
    "ICT": 0.2475,
    "ICON": 1.1,
-   "ICT_ativos": 0.2475,
-   "ICON_ativos": 1.1,
+   "ICT_registro": 0.2475,
+   "ICON_registro": 1.1,
    "IAF": 46.3,
+   "IAF_registro": 46.3,
    "IAF_vagas": 65.8
   },
   "RN": {
@@ -648,9 +667,10 @@
    "CPC": 2.866,
    "ICT": 0.7408,
    "ICON": 4.8,
-   "ICT_ativos": 0.7408,
-   "ICON_ativos": 4.8,
+   "ICT_registro": 0.7408,
+   "ICON_registro": 4.8,
    "IAF": 33.8,
+   "IAF_registro": 33.8,
    "IAF_vagas": 57.9
   },
   "RO": {
@@ -674,9 +694,10 @@
    "CPC": 2.489,
    "ICT": 0.4323,
    "ICON": 1.8,
-   "ICT_ativos": 0.4323,
-   "ICON_ativos": 1.8,
+   "ICT_registro": 0.4323,
+   "ICON_registro": 1.8,
    "IAF": 32.0,
+   "IAF_registro": 32.0,
    "IAF_vagas": 48.3
   },
   "RR": {
@@ -700,9 +721,10 @@
    "CPC": 2.178,
    "ICT": 0.7333,
    "ICON": 0.4,
-   "ICT_ativos": 0.7333,
-   "ICON_ativos": 0.4,
+   "ICT_registro": 0.7333,
+   "ICON_registro": 0.4,
    "IAF": 10.2,
+   "IAF_registro": 10.2,
    "IAF_vagas": 11.9
   },
   "RS": {
@@ -726,9 +748,10 @@
    "CPC": 3.341,
    "ICT": 0.4065,
    "ICON": 3.0,
-   "ICT_ativos": 0.4065,
-   "ICON_ativos": 3.0,
+   "ICT_registro": 0.4065,
+   "ICON_registro": 3.0,
    "IAF": 49.5,
+   "IAF_registro": 49.5,
    "IAF_vagas": 73.1
   },
   "SC": {
@@ -752,9 +775,10 @@
    "CPC": 3.202,
    "ICT": 0.3739,
    "ICON": 2.8,
-   "ICT_ativos": 0.3739,
-   "ICON_ativos": 2.8,
+   "ICT_registro": 0.3739,
+   "ICON_registro": 2.8,
    "IAF": 50.9,
+   "IAF_registro": 50.9,
    "IAF_vagas": 73.6
   },
   "SE": {
@@ -778,9 +802,10 @@
    "CPC": 2.854,
    "ICT": 0.7638,
    "ICON": 2.1,
-   "ICT_ativos": 0.7638,
-   "ICON_ativos": 2.1,
+   "ICT_registro": 0.7638,
+   "ICON_registro": 2.1,
    "IAF": 32.4,
+   "IAF_registro": 32.4,
    "IAF_vagas": 46.8
   },
   "SP": {
@@ -804,9 +829,10 @@
    "CPC": 2.732,
    "ICT": 0.4924,
    "ICON": 2.3,
-   "ICT_ativos": 0.4924,
-   "ICON_ativos": 2.3,
+   "ICT_registro": 0.4924,
+   "ICON_registro": 2.3,
    "IAF": 41.9,
+   "IAF_registro": 41.9,
    "IAF_vagas": 61.5
   },
   "TO": {
@@ -830,9 +856,10 @@
    "CPC": 2.056,
    "ICT": 0.7124,
    "ICON": 3.4,
-   "ICT_ativos": 0.7124,
-   "ICON_ativos": 3.4,
+   "ICT_registro": 0.7124,
+   "ICON_registro": 3.4,
    "IAF": 26.7,
+   "IAF_registro": 26.7,
    "IAF_vagas": 42.7
   }
  },
@@ -879,17 +906,23 @@
    "n": 27,
    "mediana": 2.732
   },
-  "ICT_ativos": {
+  "ICT_registro": {
    "go": 0.586,
    "posicao": 15,
    "n": 27,
    "mediana": 0.5482
   },
-  "ICON_ativos": {
+  "ICON_registro": {
    "go": 2.7,
    "posicao": 8,
    "n": 27,
    "mediana": 1.9
+  },
+  "IAF_registro": {
+   "go": 30.0,
+   "posicao": 18,
+   "n": 27,
+   "mediana": 33.3
   },
   "IAF_vagas": {
    "go": 53.7,

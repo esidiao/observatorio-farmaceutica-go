@@ -18,9 +18,12 @@ Regras (2025 em diante, quando existe TP_SITUACAO):
   - PESSOAS (matriculas, ingressantes, concluintes, perfil) nao sao filtradas.
   - TP_MODALIDADE_ENSINO: 1 presencial, 2 a distancia, 3 semipresencial.
 
-Os indices comparativos entre UFs (ICT, IAF, ICON, HHI) seguem a definicao do
-Observatorio Nacional; as variantes com outra definicao saem com sufixo proprio,
-nunca no lugar do numero nacional.
+  - POLO: local de oferta com registro na tabela de alunos (tabela_aluno, nivel 3).
+    A contagem com todos os locais declarados (tabela_local_oferta) sai a parte.
+
+Os indices (ICT, IAF, ICON, HHI) usam as formulas do Observatorio Nacional sobre
+a oferta em atividade. As variantes saem com sufixo: _registro (conta municipios
+com qualquer registro, como o Nacional publica) e IAF_vagas.
 """
 import argparse
 import json
@@ -137,7 +140,7 @@ def ponderada(g, col):
     return float((s[col] * w).sum() / w.sum()) if w.sum() else None
 
 
-def calcular(censo_dir, ano):
+def calcular(censo_dir, ano, local_oferta=None):
     ext = json.load(open(AQUI / "insumos_externos.json", encoding="utf-8"))
     chave = str(ano)
     pop = ext["populacao"][chave]["uf"]
@@ -179,15 +182,20 @@ def calcular(censo_dir, ano):
         g = cpc[cpc["uf"] == uf]
         d["IDD"] = round(ponderada(g, "idd"), 3) if ponderada(g, "idd") is not None else None
         d["CPC"] = round(ponderada(g, "cpc"), 3) if ponderada(g, "cpc") is not None else None
-        for sufixo, mun in (("", mun_reg), ("_ativos", mun_at)):
-            ict = (0.5 * v_cap / v_pres + 0.5 * (1 - mun / mt)) if v_pres else None
-            d["ICT" + sufixo] = round(ict, 4) if ict is not None else None
+        # municipios: so os com oferta em atividade. "_registro" conta tambem polos de
+        # cursos em extincao (como o Observatorio Nacional publica); ate 2024 e igual.
+        def ict_com(mun):
+            return (0.5 * v_cap / v_pres + 0.5 * (1 - mun / mt)) if v_pres else None
+        for sufixo, mun in (("", mun_at), ("_registro", mun_reg)):
+            d["ICT" + sufixo] = round(ict_com(mun), 4) if v_pres else None
             d["ICON" + sufixo] = (round(mun_fp[uf] / mun, 1)
                                   if mun and mun_fp.get(uf) is not None else None)
-        # IAF: nacional usa participantes do ENADE como "vagas avaliadas";
+        # IAF: o publicado usa participantes do ENADE como "vagas avaliadas";
         # IAF_vagas usa as vagas dos cursos que tem resultado no ENADE 2023.
-        ict = (0.5 * v_cap / v_pres + 0.5 * (1 - mun_reg / mt)) if v_pres else None
-        for nome, numer in (("IAF", participantes.get(uf)), ("IAF_vagas", v_aval)):
+        for nome, numer, mun in (("IAF", participantes.get(uf), mun_at),
+                                 ("IAF_registro", participantes.get(uf), mun_reg),
+                                 ("IAF_vagas", v_aval, mun_at)):
+            ict = ict_com(mun)
             if ict is None or d["CC"] is None or numer is None:
                 d[nome] = None
             else:
@@ -196,8 +204,8 @@ def calcular(censo_dir, ano):
 
     ranking = {}
     for campo, maior in (("vagas_por_100k", True), ("ICT", False), ("IAF", True), ("ICON", True),
-                         ("CC", True), ("IDD", True), ("CPC", True), ("ICT_ativos", False),
-                         ("ICON_ativos", True), ("IAF_vagas", True)):
+                         ("CC", True), ("IDD", True), ("CPC", True), ("ICT_registro", False),
+                         ("ICON_registro", True), ("IAF_registro", True), ("IAF_vagas", True)):
         valores = {u: d[campo] for u, d in ufs.items() if d[campo] is not None}
         ranking[campo] = {"go": ufs["GO"][campo], "posicao": posicao(valores, "GO", maior),
                           "n": len(valores), "mediana": round(float(np.median(list(valores.values()))), 4)}
@@ -363,6 +371,13 @@ def calcular(censo_dir, ano):
         "cursos_idd": int(cpc_go["idd"].notna().sum()),
     }
     g["pct_taxa_conclusao"] = pct(g["concluintes"], g["matriculas"])
+    if local_oferta:      # sensibilidade: todos os locais declarados, com ou sem aluno
+        ativos = set(df[df["ATIVO"]]["CO_CURSO"])
+        declarados = set()
+        for bloco in pd.read_csv(local_oferta, sep=";", encoding="utf-8-sig", dtype=str, chunksize=100_000,
+                                 usecols=["SG_UF_LO", "CO_MUNICIPIO_LO", "CO_CURSO"]):
+            declarados |= set(bloco[(bloco["SG_UF_LO"] == "GO") & bloco["CO_CURSO"].isin(ativos)]["CO_MUNICIPIO_LO"])
+        g["municipios_ativos_polos_declarados"] = len(declarados | m_pres)
     return {
         "ano": ano, "goias": g, "brasil": br, "ufs": ufs, "ranking": ranking,
         "regioes_densidade": {r: densidade(l) for r, l in REGIOES.items()},
@@ -378,8 +393,9 @@ def main():
     ap.add_argument("--ano", type=int, required=True)
     ap.add_argument("--censo-dir", required=True)
     ap.add_argument("--saida", required=True)
+    ap.add_argument("--local-oferta", help="2025+: ces<ano>_microdados_tabela_local_oferta.csv")
     a = ap.parse_args()
-    out = calcular(a.censo_dir, a.ano)
+    out = calcular(a.censo_dir, a.ano, a.local_oferta)
     with open(a.saida, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     g = out["goias"]

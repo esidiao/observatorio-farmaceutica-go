@@ -52,7 +52,7 @@ CHAP(None, 'Nota desta edição: Censo 2025')
 P(f'Esta edição substitui o Censo da Educação Superior 2024 pelo de 2025 ({EXTRACAO}). Os números da revisão de 09/07/2026 foram antes reproduzidos a partir dos microdados de 2024, com o mesmo código; aquela revisão permanece disponível, sem alteração. As alterações de texto aguardam aprovação do autor e do GT de Ensino.')
 H2('Três regras que o Censo 2025 exige')
 LI('<b>Situação do curso.</b> Vagas, cursos, instituições, municípios e polos contam só a oferta em atividade; a extinta ou em extinção é informada à parte. Estudantes são todos contados.')
-LI('<b>Semipresencial.</b> É categoria própria (Decreto nº 12.456/2025), não somada à EaD.')
+LI('<b>Semipresencial.</b> É categoria própria (Decreto nº 12.456/2025), não somada à EaD. Polo é o local de oferta com registro de aluno (Cap. 2).')
 LI('<b>Comparação.</b> Vagas de 2024 e de 2025 <b>não são comparáveis</b>: o Censo 2024 não informava a situação do curso nem registrava o semipresencial. A EaD de Farmácia foi encerrada em 2025; não cresceu.')
 H2('Correções em relação à revisão de julho de 2026')
 LI(f'<b>Avaliação.</b> Os "90,6% das vagas sem ciclo ENADE 2023" dividiam concluintes participantes do exame ({G["participantes_enade"]} pessoas) por vagas. Pelas vagas dos cursos com resultado, o percentual sem avaliação era de {d(G24["pct_vagas_sem_avaliacao"])}% em 2024 e é de {SEM}% em 2025.')
@@ -60,7 +60,7 @@ LI(f'<b>Municípios.</b> Os "75 com oferta presencial" incluíam polos EaD; com 
 LI(f'<b>Setor.</b> Os "6,9% em rede pública" eram a parcela das vagas presenciais; sobre o total, eram {PCT(G24["publico_vagas"], G24["vagas_total"])}%.')
 LI(f'<b>Instituições.</b> "67 IES" incluía as presentes só por polo; "1.281 IES no Brasil" contava a mesma instituição em cada estado (eram {BR24["n_ies"]}).')
 LI('<b>Perfil discente.</b> Vinha do Censo, e não do questionário do ENADE.')
-LI('<b>IAF.</b> O índice nacional usa os mesmos participantes no lugar das vagas avaliadas; é mantido como publicado, com o valor alternativo ao lado (Cap. 10), até a revisão na origem.')
+LI('<b>IAF.</b> O índice nacional usa os mesmos participantes no lugar das vagas avaliadas; essa parcela da fórmula é mantida até a revisão na origem, com o valor alternativo ao lado (Cap. 10).')
 
 # ================= SUMÁRIO EXECUTIVO =================
 CHAP(None, 'Sumário executivo')
@@ -102,7 +102,8 @@ LI('Capacidade (vagas, cursos, instituições, municípios, polos): só a oferta
 LI('Pessoas (matrículas, ingressantes, concluintes, perfil): todas, inclusive as de cursos em extinção.')
 LI('Modalidade: presencial, a distância e semipresencial, cada uma por si.')
 LI('Recortes suprimidos pelo INEP (marcados com "-") são tratados como ausentes, nunca como zero. Nos polos, isso atinge quase todo o perfil dos estudantes.')
-LI('Os índices comparativos entre estados (ICT, IAF, ICON, HHI) seguem a definição do Observatório Nacional, que conta municípios com qualquer registro de curso; onde a regra de oferta ativa muda o resultado, os dois valores são mostrados.')
+LI(DEF_POLO)
+LI('Os índices comparativos entre estados (ICT, IAF, ICON, HHI) usam as fórmulas do Observatório Nacional sobre a oferta em atividade. O Nacional publica ICT, IAF e ICON contando municípios com qualquer registro; os dois valores aparecem no Cap. 10.')
 H2('Princípios e escolhas')
 P('Quatro escolhas metodológicas estruturam o trabalho. A primeira é a rastreabilidade: toda afirmação quantitativa tem fonte declarada, e nenhuma estatística é apresentada sem que se saiba de onde vem e a que ano se refere. A segunda é a disciplina diante da lacuna: sempre que uma medida exige um dado não disponível, ele é assinalado como "a extrair" ou "Dado a integrar", com a base e o método indicados. A terceira é a distinção conceitual rigorosa — em especial entre o farmacêutico inscrito no conselho, o farmacêutico em atividade (CNES) e a vaga autorizada (capacidade, não matrícula). A quarta é a natureza declarada das projeções: cenários futuros são extrapolações de premissas explícitas, jamais previsões.')
 H2('Da leitura cadastral à censitária, e de 2024 a 2025')
@@ -230,19 +231,20 @@ TABLE('Quadro 10.1 — Posição de Goiás entre as 27 UFs', [
  ['IAF — adequação formativa', d(UGO['IAF']), f'{R["IAF"]["posicao"]}º', f'{d(R["IAF"]["mediana"])} (mediana)'],
  ['ICON — cobertura assistencial', d(UGO['ICON']), f'{R["ICON"]["posicao"]}º', f'{d(R["ICON"]["mediana"])} (mediana)'],
  ['Conceito ENADE 2023', d(UGO['CC'], 2), f'{R["CC"]["posicao"]}º', f'{d(BR["CC"], 2)} (Brasil, ponderado)'],
-], note=f'Fonte: Censo INEP 2025/ENADE-CPC 2023, definições do Observatório Nacional. No ICT e na densidade, a 1ª posição é o menor ICT e a maior densidade.')
+], note=f'Fonte: Censo INEP 2025/ENADE-CPC 2023, fórmulas do Observatório Nacional sobre a oferta ativa. No ICT e na densidade, a 1ª posição é o menor ICT e a maior densidade.')
 TABLE('Quadro 10.2 — Quanto a definição altera três índices', [
  ['Índice e definição alternativa', 'Valor (GO)', 'Posição', 'Mediana'],
- [f'ICT só com municípios de oferta ativa ({G["municipios_ativos"]}, e não {G["municipios_registro"]})', d(UGO['ICT_ativos'], 3), f'{R["ICT_ativos"]["posicao"]}º', d(R['ICT_ativos']['mediana'], 3)],
- ['ICON só com municípios de oferta ativa', d(UGO['ICON_ativos']), f'{R["ICON_ativos"]["posicao"]}º', d(R['ICON_ativos']['mediana'])],
+ [f'ICT como publicado nacionalmente ({G["municipios_registro"]} municípios com qualquer registro)', d(UGO['ICT_registro'], 3), f'{R["ICT_registro"]["posicao"]}º', d(R['ICT_registro']['mediana'], 3)],
+ ['ICON como publicado nacionalmente (qualquer registro)', d(UGO['ICON_registro']), f'{R["ICON_registro"]["posicao"]}º', d(R['ICON_registro']['mediana'])],
+ ['IAF como publicado nacionalmente (qualquer registro)', d(UGO['IAF_registro']), f'{R["IAF_registro"]["posicao"]}º', d(R['IAF_registro']['mediana'])],
  ['IAF com vagas dos cursos avaliados (e não concluintes participantes)', d(UGO['IAF_vagas']), f'{R["IAF_vagas"]["posicao"]}º', d(R['IAF_vagas']['mediana'])],
-], note='Calculados pelo mesmo código para as 27 UFs. Não substituem os valores do Observatório Nacional enquanto a definição não for revista na origem.', widths=[0.55, 0.15, 0.13, 0.17])
+], note='Calculados pelo mesmo código para as 27 UFs. A última linha conta só a oferta ativa, como o Quadro 10.1.', widths=[0.55, 0.15, 0.13, 0.17])
 FIGURE('fig_densidade_uf.png', f'Figura 10.1 — Vagas ativas por 100 mil habitantes, 27 UFs (Goiás em destaque). Fonte: Censo INEP 2025/IBGE {G["pop_ano"]}.', width_mm=155)
-P(f'Goiás é o {R["vagas_por_100k"]["posicao"]}º estado em densidade formativa ({d(G["densidade"])} vagas por 100 mil habitantes), acima da densidade nacional ({d(BR["densidade"])}) e da média simples das UFs ({d(BR["densidade_media_uf"])}). A mudança de posição em relação a 2024 (13º) não vem de crescimento: as vagas em Goiás diminuíram, e as do Brasil caíram muito mais, porque a EaD encerrada pesava mais em outros estados — e os dois anos, repita-se, não são comparáveis. Em concentração territorial (ICT), Goiás ocupa posição intermediária ({R["ICT"]["posicao"]}º), um pouco mais concentrado que a mediana; em adequação formativa (IAF), fica abaixo da mediana ({R["IAF"]["posicao"]}º); em cobertura assistencial (ICON), fica acima ({R["ICON"]["posicao"]}º), pela capilaridade da Farmácia Popular frente ao número de municípios com curso.')
+P(f'Goiás é o {R["vagas_por_100k"]["posicao"]}º estado em densidade formativa ({d(G["densidade"])} vagas por 100 mil habitantes), acima da densidade nacional ({d(BR["densidade"])}) e da média simples das UFs ({d(BR["densidade_media_uf"])}). A mudança de posição em relação a 2024 (13º) não vem de crescimento: as vagas em Goiás diminuíram, e as do Brasil caíram muito mais, porque a EaD encerrada pesava mais em outros estados — e os dois anos, repita-se, não são comparáveis. Em concentração territorial (ICT), Goiás ocupa posição intermediária ({R["ICT"]["posicao"]}º), um pouco mais concentrado que a mediana; em adequação formativa (IAF), fica abaixo da mediana ({R["IAF"]["posicao"]}º); em cobertura assistencial (ICON), fica um pouco abaixo da mediana ({R["ICON"]["posicao"]}º).')
 P(f'Em qualidade aferida, Goiás permanece abaixo da média nacional em todos os indicadores disponíveis: Conceito ENADE {d(UGO["CC"], 2)} contra {d(BR["CC"], 2)} ({R["CC"]["posicao"]}º lugar); IDD {d(UGO["IDD"], 2)} contra {d(BR["IDD"], 2)}; CPC contínuo {d(UGO["CPC"], 2)} contra {d(BR["CPC"], 2)}. A leitura interestadual confirma o achado qualitativo da edição original: Goiás forma com qualidade aferida abaixo da média nacional.')
 
 CHAP('11', 'Formação e necessidade de saúde')
-P(f'O ICON de Goiás ({d(UGO["ICON"])}, {R["ICON"]["posicao"]}º lugar) está acima da mediana nacional ({d(R["ICON"]["mediana"])}). A leitura por região de saúde mostra o que o índice agregado esconde.')
+P(f'O ICON de Goiás ({d(UGO["ICON"])}, {R["ICON"]["posicao"]}º lugar) está abaixo da mediana nacional ({d(R["ICON"]["mediana"])}): há {d(UGO["ICON"])} municípios com Farmácia Popular para cada município com oferta ativa. A leitura por região de saúde mostra o que o índice agregado esconde.')
 P(f'A Farmácia Popular alcança {G["municipios_fp"]} dos 246 municípios goianos (out/2026) — rede assistencial capilarizada. Entre os {DES} municípios sem oferta ativa, {DES_FP}% já contavam com Farmácia Popular (lista de jun/2026) — potencial concreto de ancoragem para estágios e para uma futura estratégia de interiorização da formação, sem esperar a abertura de novos cursos.')
 STAT4([f'{G["municipios_fp"]}/246', 'municípios com Farmácia Popular', DES_FP + '%', 'dos municípios sem oferta ativa têm Farmácia Popular'])
 P('O cruzamento por região de saúde (Quadro 8.1) mostra que a formação segue a lógica de mercado — proximidade da capital e da metrópole de Brasília —, e não a distribuição da necessidade assistencial pelas 18 regiões. Regiões mais distantes e mais dependentes do SUS, como Nordeste I e Nordeste II, não têm curso presencial. Detalhar essa necessidade por estabelecimento de saúde (CNES por município) permanece como extração pendente, registrada no Apêndice A7.')
@@ -266,7 +268,7 @@ CHAP('15', 'Síntese: SWOT e achados')
 H2('Forças')
 LI(f'Mercado pulverizado e competitivo (HHI {d(G["HHI"], 3)}; {G["ies_com_vaga"]} IES com vagas sob {G["mantenedoras"]} mantenedoras) — baixo risco de dependência de poucos grandes grupos.')
 LI(f'Predominância presencial ({PCT(VP, VT)}% das vagas ativas) — favorece a verificação de prática exigida pelo novo marco regulatório.')
-LI(f'Cobertura assistencial acima da mediana (ICON {d(UGO["ICON"])}, {R["ICON"]["posicao"]}º lugar entre 27 UFs) — Farmácia Popular presente em {G["municipios_fp"]} municípios.')
+LI(f'Rede assistencial capilarizada: Farmácia Popular presente em {G["municipios_fp"]} dos 246 municípios.')
 H2('Fraquezas')
 LI(f'Avaliação incompleta: {SEM}% das vagas em cursos sem resultado no ENADE 2023, incluindo todo o semipresencial.')
 LI('Qualidade aferida abaixo da média nacional em todos os indicadores disponíveis (ENADE, IDD, CPC).')

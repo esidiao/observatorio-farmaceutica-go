@@ -73,6 +73,7 @@ troca('<div style="margin-top:26px"><span class="eyebrow">Indicadores-chave</spa
       'do curso nem o semipresencial. A EaD de Farmácia foi encerrada em 2025; não cresceu. Esta edição também '
       f'<b>corrige</b> o percentual de vagas sem avaliação (era informado 90,6%; pelo critério correto, '
       f'{d(G24["pct_vagas_sem_avaliacao"])}% em 2024 e {SEM}% em 2025). '
+      f'{DEF_POLO} '
       '<a href="edicoes/censo-2024/index.html">Abrir a edição Censo 2024, preservada</a>.</div>\n\n'
       ' <div style="margin-top:26px"><span class="eyebrow">Indicadores-chave</span></div>')
 troca('<p class="lead" style="margin-bottom:12px">A formação cresceu em ritmo acelerado e concentrado. O retrato síntese, em números observados:</p>',
@@ -156,7 +157,7 @@ troca('<div class="card findcard"><b>Dependência privada.</b> 93,1% das vagas e
 troca('<div class="card findcard"><b>Saturação.</b> 8.887 vagas/ano vs 3.408 farmacêuticos em atividade.</div>',
       f'<div class="card findcard"><b>Saturação.</b> {NV} vagas/ano vs {n(CNES)} farmacêuticos em atividade.</div>')
 troca("IBGE (Censo 2022/estimativa 2025), Censo da Educação Superior 2024 e ENADE/CPC 2023 (INEP, via Observatório Nacional da Formação Farmacêutica, extração 27/06/2026).",
-      f"IBGE (Censo 2022/estimativa {G['pop_ano']}), Censo da Educação Superior 2025 (publicado em 26/11/2026, processado em {DATA_EDICAO}) e ENADE/CPC 2023 (INEP), com as definições do Observatório Nacional da Formação Farmacêutica. Capacidade conta só a oferta em atividade; matrículas, ingressantes e concluintes são todos contados.")
+      f"IBGE (Censo 2022/estimativa {G['pop_ano']}), Censo da Educação Superior 2025 (publicado em 26/11/2026, processado em {DATA_EDICAO}) e ENADE/CPC 2023 (INEP), com as definições do Observatório Nacional da Formação Farmacêutica. Capacidade conta só a oferta em atividade; matrículas, ingressantes e concluintes são todos contados. {DEF_POLO}")
 troca("<span>67 páginas · diagnóstico, benchmark e proposições</span>",
       f"<span>{PAGINAS} páginas · edição Censo 2025</span>")
 troca("<span>incluído no PDF (p. 5)</span>", f"<span>incluído no PDF (p. {P_RESUMO})</span>")
@@ -218,6 +219,7 @@ def planilha():
         f"Fonte-base: Censo da Educação Superior 2025 (INEP; publicado em 26/11/2026, processado em {DATA_EDICAO}); "
         "ENADE/CPC 2023; IBGE; CNES mai/2026; Farmácia Popular; e-MEC jun/2026; CRF-GO.",
         "Vagas, cursos, IES, municípios e polos: só oferta em atividade. Matrículas, ingressantes e concluintes: todos.",
+        DEF_POLO,
         "Vagas de 2024 e 2025 NÃO são comparáveis (o Censo 2024 não informava a situação do curso nem o semipresencial).",
         "Autor: Farm. Dr. Edson Sidião de Souza Júnior — CRF-GO · GT de Ensino.",
     ]:
@@ -271,10 +273,11 @@ def planilha():
     aba("Qualidade_GOxBR", [["Indicador (ciclo 2023)", "Goiás", "Brasil"]] +
         [list(x) for x in zip(D["qualidade"]["labels"], D["qualidade"]["go"], D["qualidade"]["br"])], [24, 10, 10])
     aba("UFs", [["UF", "Vagas ativas", "Presenciais", "Semipresenciais", "População", "Vagas/100 mil", "ICT", "IAF",
-                 "ICON", "ICT (oferta ativa)", "ICON (oferta ativa)", "IAF (vagas avaliadas)"]] +
+                 "ICON", "ICT (qualquer registro)", "ICON (qualquer registro)", "IAF (qualquer registro)",
+                 "IAF (vagas avaliadas)"]] +
         [[u, x["vagas_total"], x["vagas_presencial"], x["vagas_semipresencial"], x["populacao"], x["vagas_por_100k"],
-          x["ICT"], x["IAF"], x["ICON"], x["ICT_ativos"], x["ICON_ativos"], x["IAF_vagas"]] for u, x in U.items()],
-        [6, 13, 12, 15, 12, 14, 8, 8, 8, 18, 19, 21])
+          x["ICT"], x["IAF"], x["ICON"], x["ICT_registro"], x["ICON_registro"], x["IAF_registro"], x["IAF_vagas"]] for u, x in U.items()],
+        [6, 13, 12, 15, 12, 14, 8, 8, 8, 23, 24, 23, 21])
     aba("Concentracao", [["Métrica (vagas presenciais ativas)", "Valor"], ["HHI (0–10.000)", D["concentracao"]["hhi"]],
         ["CR2 (%)", D["concentracao"]["cr2"]], ["CR10 (%)", D["concentracao"]["cr10"]],
         ["Goiânia (%)", D["concentracao"]["goiania"]]], [36, 10])

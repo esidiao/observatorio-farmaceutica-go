@@ -39,6 +39,10 @@ UF_NOME = {"MS": "Mato Grosso do Sul", "DF": "Distrito Federal", "RO": "Rondôni
            "MT": "Mato Grosso", "GO": "Goiás", "PA": "Pará", "TO": "Tocantins", "MA": "Maranhão",
            "ES": "Espírito Santo", "BA": "Bahia", "PB": "Paraíba", "PI": "Piauí", "SE": "Sergipe",
            "AL": "Alagoas", "MG": "Minas Gerais", "RN": "Rio Grande do Norte", "RS": "Rio Grande do Sul"}
+POLOS_DECL = G["municipios_ativos_polos_declarados"]
+DEF_POLO = ("Polo é o local de oferta com registro na tabela de alunos do Censo. Contando todos os locais "
+            f"declarados pelas instituições, com ou sem aluno, os municípios com oferta ativa em Goiás seriam "
+            f"{POLOS_DECL}, e não {G['municipios_ativos']}.")
 EXTRACAO = "microdados publicados pelo INEP em 26/11/2026, processados em 07/12/2026"
 DATA_EDICAO = "07/12/2026"
 
@@ -47,7 +51,7 @@ assert G["densidade"] > BR["densidade"] and G["densidade"] > BR["densidade_media
 assert UGO["CC"] < BR["CC"] and UGO["IDD"] < BR["IDD"] and UGO["CPC"] < BR["CPC"]
 assert G["vagas"]["ead"] == 0 and BR["vagas_ead"] == 0
 assert G["goiania_pct"] > 50
-assert UGO["ICT"] > R["ICT"]["mediana"] and UGO["IAF"] < R["IAF"]["mediana"] and UGO["ICON"] > R["ICON"]["mediana"]
+assert UGO["ICT"] > R["ICT"]["mediana"] and UGO["IAF"] < R["IAF"]["mediana"] and UGO["ICON"] < R["ICON"]["mediana"]
 assert VT < G24["vagas_total"]
 assert REG["Nordeste II"]["municipios_oferta"] == 0
 assert all(REG[r]["vagas"] == 0 for r in ("Nordeste I", "Nordeste II", "Rio Vermelho", "São Patrício II"))

@@ -40,7 +40,8 @@ D["meta"].update({
                   f"IBGE estimativa {G['pop_ano']}; CNES (mai/2026); Programa Farmácia Popular (out/2026); "
                   "Observatório Nacional da Formação Farmacêutica",
     "atualizacao": "Vagas, cursos, instituições, municípios e polos contam só a oferta em atividade; a que está "
-                   "em extinção é informada à parte. Vagas de 2024 e de 2025 não são comparáveis.",
+                   "em extinção é informada à parte. Polo é o local de oferta com registro de aluno no Censo. "
+                   "Vagas de 2024 e de 2025 não são comparáveis.",
 })
 
 
@@ -158,12 +159,12 @@ iva = G["pct_vagas_sem_avaliacao"] / 100
 pos = lambda k: f"{R[k]['posicao']}ª posição (de {R[k]['n']} UFs)"
 D["indices"] = [
     indice("ict", valor=round(UGO["ICT"], 3), valor_txt=d(UGO["ICT"], 3),
-           formula="ICT = ½ × (vagas na capital ÷ vagas presenciais) + ½ × (1 − municípios com registro ÷ 246).",
+           formula="ICT = ½ × (vagas na capital ÷ vagas presenciais) + ½ × (1 − municípios com oferta ativa ÷ 246).",
            interp=f"Goiás ocupa a {pos('ICT')}. Goiânia concentra {d(G['goiania_pct'])}% das vagas presenciais.",
            faixas=f"Mediana nacional: {d(R['ICT']['mediana'], 3)} · Goiás: {R['ICT']['posicao']}º de 27 UFs",
-           limitacoes=f"Definição nacional: conta {G['municipios_registro']} municípios com qualquer registro, "
-                      f"inclusive polos de cursos em extinção. Só com oferta ativa ({G['municipios_ativos']}) "
-                      f"o ICT seria {d(UGO['ICT_ativos'], 3)}."),
+           limitacoes=f"Conta só os {G['municipios_ativos']} municípios com oferta ativa. O Observatório Nacional "
+                      f"publica {d(UGO['ICT_registro'], 3)}, contando {G['municipios_registro']} municípios com "
+                      "qualquer registro, inclusive polos de cursos em extinção."),
     indice("iir", valor=round(iir, 3), valor_txt=d(iir * 100) + "%", cor="crit",
            formula="IIR = municípios com oferta ativa ÷ municípios do estado",
            interp=f"{G['municipios_ativos']} de 246 municípios têm oferta ativa: {G['municipios_presencial']} com "
@@ -199,24 +200,24 @@ D["indices"] = [
            formula=f"IAF = 100 × média(qualidade, parcela avaliada, 1 − ICT) ({CENSO} + ENADE 2023).",
            interp=f"Goiás ocupa a {pos('IAF')}, abaixo da mediana nacional ({d(R['IAF']['mediana'])}).",
            faixas=f"Mediana nacional: {d(R['IAF']['mediana'])} · Goiás: {R['IAF']['posicao']}º de 27 UFs",
-           limitacoes="Definição nacional: a 'parcela avaliada' usa concluintes participantes do ENADE ÷ vagas "
-                      f"presenciais. Com as vagas dos cursos avaliados, o IAF seria {d(UGO['IAF_vagas'])} "
-                      f"({R['IAF_vagas']['posicao']}º; mediana {d(R['IAF_vagas']['mediana'])})."),
-    indice("icon", valor=UGO["ICON"], valor_txt=d(UGO["ICON"]),
+           limitacoes="A 'parcela avaliada' segue o Observatório Nacional: concluintes participantes do ENADE ÷ "
+                      f"vagas presenciais. Com as vagas dos cursos avaliados, o IAF seria {d(UGO['IAF_vagas'])} "
+                      f"({R['IAF_vagas']['posicao']}º; mediana {d(R['IAF_vagas']['mediana'])}). Publicado "
+                      f"nacionalmente: {d(UGO['IAF_registro'])}."),
+    indice("icon", valor=UGO["ICON"], valor_txt=d(UGO["ICON"]), cor="medio",
            interp=f"Goiás ocupa a {pos('ICON')}: {G['municipios_fp']} municípios com Farmácia Popular para "
-                  f"{G['municipios_registro']} com registro de curso.",
+                  f"{G['municipios_ativos']} com oferta ativa, razão abaixo da mediana nacional.",
            faixas=f"Mediana nacional: {d(R['ICON']['mediana'])} · Goiás: {R['ICON']['posicao']}º de 27 UFs",
-           metodologia=f"Municípios com Farmácia Popular (out/2026) ÷ municípios com registro de curso ({CENSO}).",
-           limitacoes=f"Definição nacional (conta polos em extinção). Só com oferta ativa o ICON seria "
-                      f"{d(UGO['ICON_ativos'])} ({R['ICON_ativos']['posicao']}º): o indicador sobe quando a oferta "
-                      "encolhe."),
+           metodologia=f"Municípios com Farmácia Popular (out/2026) ÷ municípios com oferta ativa ({CENSO}).",
+           limitacoes=f"O indicador sobe quando a oferta encolhe. O Observatório Nacional publica "
+                      f"{d(UGO['ICON_registro'])}, contando municípios com qualquer registro de curso."),
     indice("hhi", valor=round(G["HHI"], 3), valor_txt=d(G["HHI"], 3),
            formula=f"HHI = soma dos quadrados das parcelas das IES nas vagas presenciais ativas ({CENSO})",
            interp=f"Mercado pulverizado: {G['ies_com_vaga']} IES com vagas, sob {G['mantenedoras']} mantenedoras, "
                   "bem abaixo do limiar de concentração (0,25).",
            metodologia=f"Herfindahl–Hirschman sobre vagas presenciais ativas por IES ({CENSO}).",
            limitacoes=f"Não inclui as {n(vs)} vagas semipresenciais, que pertencem a uma só instituição."),
-    indice("e", valor=round(UGO["E"] if "E" in UGO else 1 - UGO["ICT"], 3), valor_txt=d(1 - UGO["ICT"], 3),
+    indice("e", valor=round(1 - UGO["ICT"], 3), valor_txt=d(1 - UGO["ICT"], 3),
            interp=f"Complemento do ICT ({d(UGO['ICT'], 3)}). O valor de 2024 era 0,414.",
            limitacoes="Herda a definição e os limites do ICT."),
     indice("icon_deserto", valor=round(desert_fp, 2), valor_txt=d(desert_fp, 2),

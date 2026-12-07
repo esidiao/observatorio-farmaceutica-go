@@ -109,7 +109,8 @@
   },
   "enade_continuo_ponderado": 1.97,
   "cursos_idd": 28,
-  "pct_taxa_conclusao": 9.4
+  "pct_taxa_conclusao": 9.4,
+  "municipios_ativos_polos_declarados": 100
  },
  "brasil": {
   "vagas_total": 174793,
@@ -152,12 +153,13 @@
    "vagas_por_100k": 126.8,
    "IDD": 1.242,
    "CPC": 1.862,
-   "ICT": 0.6364,
-   "ICON": 0.5,
-   "ICT_ativos": 0.9318,
-   "ICON_ativos": 2.7,
-   "IAF": 17.6,
-   "IAF_vagas": 42.5
+   "ICT": 0.9318,
+   "ICON": 2.7,
+   "ICT_registro": 0.6364,
+   "ICON_registro": 0.5,
+   "IAF": 7.7,
+   "IAF_registro": 17.6,
+   "IAF_vagas": 32.6
   },
   "AL": {
    "vagas_presencial": 1517,
@@ -178,12 +180,13 @@
    "vagas_por_100k": 47.1,
    "IDD": 2.777,
    "CPC": 2.962,
-   "ICT": 0.7631,
-   "ICON": 3.2,
-   "ICT_ativos": 0.8612,
-   "ICON_ativos": 14.0,
-   "IAF": 26.0,
-   "IAF_vagas": 43.1
+   "ICT": 0.8612,
+   "ICON": 14.0,
+   "ICT_registro": 0.7631,
+   "ICON_registro": 3.2,
+   "IAF": 22.7,
+   "IAF_registro": 26.0,
+   "IAF_vagas": 39.8
   },
   "AM": {
    "vagas_presencial": 3651,
@@ -204,12 +207,13 @@
    "vagas_por_100k": 83.7,
    "IDD": 1.455,
    "CPC": 2.336,
-   "ICT": 0.6452,
-   "ICON": 0.3,
-   "ICT_ativos": 0.9194,
-   "ICON_ativos": 2.0,
-   "IAF": 25.2,
-   "IAF_vagas": 46.6
+   "ICT": 0.9194,
+   "ICON": 2.0,
+   "ICT_registro": 0.6452,
+   "ICON_registro": 0.3,
+   "IAF": 16.1,
+   "IAF_registro": 25.2,
+   "IAF_vagas": 37.4
   },
   "AP": {
    "vagas_presencial": 720,
@@ -230,12 +234,13 @@
    "vagas_por_100k": 88.9,
    "IDD": 1.393,
    "CPC": 2.433,
-   "ICT": 0.7812,
-   "ICON": 0.6,
-   "ICT_ativos": 0.9375,
-   "ICON_ativos": 2.0,
-   "IAF": 27.2,
-   "IAF_vagas": 34.1
+   "ICT": 0.9375,
+   "ICON": 2.0,
+   "ICT_registro": 0.7812,
+   "ICON_registro": 0.6,
+   "IAF": 22.0,
+   "IAF_registro": 27.2,
+   "IAF_vagas": 28.9
   },
   "BA": {
    "vagas_presencial": 6792,
@@ -256,12 +261,13 @@
    "vagas_por_100k": 112.8,
    "IDD": 2.387,
    "CPC": 2.788,
-   "ICT": 0.5399,
-   "ICON": 2.3,
-   "ICT_ativos": 0.667,
-   "ICON_ativos": 8.6,
-   "IAF": 37.6,
-   "IAF_vagas": 60.8
+   "ICT": 0.667,
+   "ICON": 8.6,
+   "ICT_registro": 0.5399,
+   "ICON_registro": 2.3,
+   "IAF": 33.3,
+   "IAF_registro": 37.6,
+   "IAF_vagas": 56.5
   },
   "CE": {
    "vagas_presencial": 6155,
@@ -282,12 +288,13 @@
    "vagas_por_100k": 69.4,
    "IDD": 2.554,
    "CPC": 2.952,
-   "ICT": 0.5491,
-   "ICON": 1.8,
-   "ICT_ativos": 0.7421,
-   "ICON_ativos": 6.8,
-   "IAF": 34.3,
-   "IAF_vagas": 59.4
+   "ICT": 0.7421,
+   "ICON": 6.8,
+   "ICT_registro": 0.5491,
+   "ICON_registro": 1.8,
+   "IAF": 27.8,
+   "IAF_registro": 34.3,
+   "IAF_vagas": 53.0
   },
   "DF": {
    "vagas_presencial": 4488,
@@ -310,9 +317,10 @@
    "CPC": 3.011,
    "ICT": 0.5,
    "ICON": 1.0,
-   "ICT_ativos": 0.5,
-   "ICON_ativos": 1.0,
+   "ICT_registro": 0.5,
+   "ICON_registro": 1.0,
    "IAF": 39.0,
+   "IAF_registro": 39.0,
    "IAF_vagas": 59.5
   },
   "ES": {
@@ -334,12 +342,13 @@
    "vagas_por_100k": 49.6,
    "IDD": 2.897,
    "CPC": 3.34,
-   "ICT": 0.389,
-   "ICON": 1.8,
-   "ICT_ativos": 0.5685,
-   "ICON_ativos": 5.5,
-   "IAF": 53.5,
-   "IAF_vagas": 76.9
+   "ICT": 0.5685,
+   "ICON": 5.5,
+   "ICT_registro": 0.389,
+   "ICON_registro": 1.8,
+   "IAF": 47.5,
+   "IAF_registro": 53.5,
+   "IAF_vagas": 70.9
   },
   "GO": {
    "vagas_presencial": 7461,
@@ -360,12 +369,13 @@
    "vagas_por_100k": 108.9,
    "IDD": 2.011,
    "CPC": 2.69,
-   "ICT": 0.6195,
-   "ICON": 2.9,
-   "ICT_ativos": 0.6988,
-   "ICON_ativos": 6.1,
-   "IAF": 28.7,
-   "IAF_vagas": 51.9
+   "ICT": 0.6988,
+   "ICON": 6.1,
+   "ICT_registro": 0.6195,
+   "ICON_registro": 2.9,
+   "IAF": 26.1,
+   "IAF_registro": 28.7,
+   "IAF_vagas": 49.3
   },
   "MA": {
    "vagas_presencial": 4242,
@@ -386,12 +396,13 @@
    "vagas_por_100k": 88.9,
    "IDD": 1.905,
    "CPC": 2.581,
-   "ICT": 0.6381,
-   "ICON": 1.5,
-   "ICT_ativos": 0.7902,
-   "ICON_ativos": 6.8,
-   "IAF": 25.0,
-   "IAF_vagas": 45.1
+   "ICT": 0.7902,
+   "ICON": 6.8,
+   "ICT_registro": 0.6381,
+   "ICON_registro": 1.5,
+   "IAF": 19.9,
+   "IAF_registro": 25.0,
+   "IAF_vagas": 40.0
   },
   "MG": {
    "vagas_presencial": 7329,
@@ -412,12 +423,13 @@
    "vagas_por_100k": 34.2,
    "IDD": 2.757,
    "CPC": 3.266,
-   "ICT": 0.4618,
-   "ICON": 3.0,
-   "ICT_ativos": 0.5772,
-   "ICON_ativos": 12.2,
-   "IAF": 47.1,
-   "IAF_vagas": 65.9
+   "ICT": 0.5772,
+   "ICON": 12.2,
+   "ICT_registro": 0.4618,
+   "ICON_registro": 3.0,
+   "IAF": 43.3,
+   "IAF_registro": 47.1,
+   "IAF_vagas": 62.0
   },
   "MS": {
    "vagas_presencial": 1175,
@@ -438,12 +450,13 @@
    "vagas_por_100k": 243.6,
    "IDD": 2.651,
    "CPC": 3.262,
-   "ICT": 0.647,
-   "ICON": 1.4,
-   "ICT_ativos": 0.8685,
-   "ICON_ativos": 7.5,
-   "IAF": 28.2,
-   "IAF_vagas": 58.6
+   "ICT": 0.8685,
+   "ICON": 7.5,
+   "ICT_registro": 0.647,
+   "ICON_registro": 1.4,
+   "IAF": 20.9,
+   "IAF_registro": 28.2,
+   "IAF_vagas": 51.2
   },
   "MT": {
    "vagas_presencial": 1611,
@@ -464,12 +477,13 @@
    "vagas_por_100k": 66.0,
    "IDD": 2.024,
    "CPC": 2.533,
-   "ICT": 0.4176,
-   "ICON": 1.6,
-   "ICT_ativos": 0.5232,
-   "ICON_ativos": 3.9,
-   "IAF": 33.8,
-   "IAF_vagas": 55.2
+   "ICT": 0.5232,
+   "ICON": 3.9,
+   "ICT_registro": 0.4176,
+   "ICON_registro": 1.6,
+   "IAF": 30.2,
+   "IAF_registro": 33.8,
+   "IAF_vagas": 51.6
   },
   "PA": {
    "vagas_presencial": 5425,
@@ -490,12 +504,13 @@
    "vagas_por_100k": 62.0,
    "IDD": 1.454,
    "CPC": 2.258,
-   "ICT": 0.3772,
-   "ICON": 0.9,
-   "ICT_ativos": 0.6133,
-   "ICON_ativos": 3.4,
-   "IAF": 35.5,
-   "IAF_vagas": 50.2
+   "ICT": 0.6133,
+   "ICON": 3.4,
+   "ICT_registro": 0.3772,
+   "ICON_registro": 0.9,
+   "IAF": 27.6,
+   "IAF_registro": 35.5,
+   "IAF_vagas": 42.3
   },
   "PB": {
    "vagas_presencial": 2444,
@@ -516,12 +531,13 @@
    "vagas_por_100k": 63.2,
    "IDD": 2.459,
    "CPC": 2.894,
-   "ICT": 0.6253,
-   "ICON": 5.4,
-   "ICT_ativos": 0.6814,
-   "ICON_ativos": 16.5,
-   "IAF": 36.0,
-   "IAF_vagas": 55.9
+   "ICT": 0.6814,
+   "ICON": 16.5,
+   "ICT_registro": 0.6253,
+   "ICON_registro": 5.4,
+   "IAF": 34.1,
+   "IAF_registro": 36.0,
+   "IAF_vagas": 54.0
   },
   "PE": {
    "vagas_presencial": 9110,
@@ -542,12 +558,13 @@
    "vagas_por_100k": 95.1,
    "IDD": 1.492,
    "CPC": 2.2,
-   "ICT": 0.5074,
-   "ICON": 2.0,
-   "ICT_ativos": 0.6668,
-   "ICON_ativos": 8.6,
-   "IAF": 31.4,
-   "IAF_vagas": 52.5
+   "ICT": 0.6668,
+   "ICON": 8.6,
+   "ICT_registro": 0.5074,
+   "ICON_registro": 2.0,
+   "IAF": 26.1,
+   "IAF_registro": 31.4,
+   "IAF_vagas": 47.2
   },
   "PI": {
    "vagas_presencial": 2086,
@@ -568,12 +585,13 @@
    "vagas_por_100k": 61.5,
    "IDD": 2.244,
    "CPC": 2.657,
-   "ICT": 0.81,
-   "ICON": 3.8,
-   "ICT_ativos": 0.8725,
-   "ICON_ativos": 15.8,
-   "IAF": 22.1,
-   "IAF_vagas": 40.2
+   "ICT": 0.8725,
+   "ICON": 15.8,
+   "ICT_registro": 0.81,
+   "ICON_registro": 3.8,
+   "IAF": 20.0,
+   "IAF_registro": 22.1,
+   "IAF_vagas": 38.1
   },
   "PR": {
    "vagas_presencial": 4716,
@@ -594,12 +612,13 @@
    "vagas_por_100k": 111.0,
    "IDD": 2.449,
    "CPC": 2.88,
-   "ICT": 0.41,
-   "ICON": 1.8,
-   "ICT_ativos": 0.5929,
-   "ICON_ativos": 7.0,
-   "IAF": 55.7,
-   "IAF_vagas": 66.0
+   "ICT": 0.5929,
+   "ICON": 7.0,
+   "ICT_registro": 0.41,
+   "ICON_registro": 1.8,
+   "IAF": 49.6,
+   "IAF_registro": 55.7,
+   "IAF_vagas": 59.9
   },
   "RJ": {
    "vagas_presencial": 17703,
@@ -620,12 +639,13 @@
    "vagas_por_100k": 119.1,
    "IDD": 1.772,
    "CPC": 2.61,
-   "ICT": 0.325,
-   "ICON": 1.1,
-   "ICT_ativos": 0.5424,
-   "ICON_ativos": 2.4,
-   "IAF": 41.7,
-   "IAF_vagas": 61.8
+   "ICT": 0.5424,
+   "ICON": 2.4,
+   "ICT_registro": 0.325,
+   "ICON_registro": 1.1,
+   "IAF": 34.4,
+   "IAF_registro": 41.7,
+   "IAF_vagas": 54.5
   },
   "RN": {
    "vagas_presencial": 1257,
@@ -646,12 +666,13 @@
    "vagas_por_100k": 36.3,
    "IDD": 2.444,
    "CPC": 2.866,
-   "ICT": 0.7355,
-   "ICON": 4.2,
-   "ICT_ativos": 0.8104,
-   "ICON_ativos": 19.4,
-   "IAF": 34.7,
-   "IAF_vagas": 57.2
+   "ICT": 0.8104,
+   "ICON": 19.4,
+   "ICT_registro": 0.7355,
+   "ICON_registro": 4.2,
+   "IAF": 32.2,
+   "IAF_registro": 34.7,
+   "IAF_vagas": 54.7
   },
   "RO": {
    "vagas_presencial": 2482,
@@ -672,12 +693,13 @@
    "vagas_por_100k": 141.2,
    "IDD": 1.911,
    "CPC": 2.489,
-   "ICT": 0.4072,
-   "ICON": 1.8,
-   "ICT_ativos": 0.5322,
-   "ICON_ativos": 3.9,
-   "IAF": 33.5,
-   "IAF_vagas": 49.9
+   "ICT": 0.5322,
+   "ICON": 3.9,
+   "ICT_registro": 0.4072,
+   "ICON_registro": 1.8,
+   "IAF": 29.3,
+   "IAF_registro": 33.5,
+   "IAF_vagas": 45.7
   },
   "RR": {
    "vagas_presencial": 872,
@@ -698,12 +720,13 @@
    "vagas_por_100k": 114.6,
    "IDD": 1.153,
    "CPC": 2.178,
-   "ICT": 0.7,
-   "ICON": 0.3,
-   "ICT_ativos": 0.9667,
-   "ICON_ativos": 3.0,
-   "IAF": 11.7,
-   "IAF_vagas": 14.6
+   "ICT": 0.9667,
+   "ICON": 3.0,
+   "ICT_registro": 0.7,
+   "ICON_registro": 0.3,
+   "IAF": 2.8,
+   "IAF_registro": 11.7,
+   "IAF_vagas": 5.7
   },
   "RS": {
    "vagas_presencial": 3354,
@@ -724,12 +747,13 @@
    "vagas_por_100k": 39.8,
    "IDD": 2.872,
    "CPC": 3.341,
-   "ICT": 0.4088,
-   "ICON": 3.2,
-   "ICT_ativos": 0.5084,
-   "ICON_ativos": 10.9,
-   "IAF": 48.8,
-   "IAF_vagas": 71.3
+   "ICT": 0.5084,
+   "ICON": 10.9,
+   "ICT_registro": 0.4088,
+   "ICON_registro": 3.2,
+   "IAF": 45.4,
+   "IAF_registro": 48.8,
+   "IAF_vagas": 67.9
   },
   "SC": {
    "vagas_presencial": 2664,
@@ -750,12 +774,13 @@
    "vagas_por_100k": 32.5,
    "IDD": 2.836,
    "CPC": 3.202,
-   "ICT": 0.3859,
-   "ICON": 3.0,
-   "ICT_ativos": 0.4842,
-   "ICON_ativos": 8.4,
-   "IAF": 50.9,
-   "IAF_vagas": 72.0
+   "ICT": 0.4842,
+   "ICON": 8.4,
+   "ICT_registro": 0.3859,
+   "ICON_registro": 3.0,
+   "IAF": 47.6,
+   "IAF_registro": 50.9,
+   "IAF_vagas": 68.7
   },
   "SE": {
    "vagas_presencial": 1194,
@@ -776,12 +801,13 @@
    "vagas_por_100k": 51.7,
    "IDD": 2.251,
    "CPC": 2.854,
-   "ICT": 0.7709,
-   "ICON": 2.0,
-   "ICT_ativos": 0.8909,
-   "ICON_ativos": 7.8,
-   "IAF": 33.1,
-   "IAF_vagas": 43.4
+   "ICT": 0.8909,
+   "ICON": 7.8,
+   "ICT_registro": 0.7709,
+   "ICON_registro": 2.0,
+   "IAF": 29.1,
+   "IAF_registro": 33.1,
+   "IAF_vagas": 39.4
   },
   "SP": {
    "vagas_presencial": 26515,
@@ -802,12 +828,13 @@
    "vagas_por_100k": 83.5,
    "IDD": 2.265,
    "CPC": 2.732,
-   "ICT": 0.4958,
-   "ICON": 2.3,
-   "ICT_ativos": 0.6152,
-   "ICON_ativos": 5.4,
-   "IAF": 42.1,
-   "IAF_vagas": 61.5
+   "ICT": 0.6152,
+   "ICON": 5.4,
+   "ICT_registro": 0.4958,
+   "ICON_registro": 2.3,
+   "IAF": 38.1,
+   "IAF_registro": 42.1,
+   "IAF_vagas": 57.5
   },
   "TO": {
    "vagas_presencial": 880,
@@ -828,12 +855,13 @@
    "vagas_por_100k": 55.1,
    "IDD": 1.454,
    "CPC": 2.056,
-   "ICT": 0.6782,
-   "ICON": 3.4,
-   "ICT_ativos": 0.725,
-   "ICON_ativos": 10.7,
-   "IAF": 27.4,
-   "IAF_vagas": 42.2
+   "ICT": 0.725,
+   "ICON": 10.7,
+   "ICT_registro": 0.6782,
+   "ICON_registro": 3.4,
+   "IAF": 25.8,
+   "IAF_registro": 27.4,
+   "IAF_vagas": 40.6
   }
  },
  "ranking": {
@@ -844,22 +872,22 @@
    "mediana": 83.5
   },
   "ICT": {
-   "go": 0.6195,
+   "go": 0.6988,
    "posicao": 15,
    "n": 27,
-   "mediana": 0.5491
+   "mediana": 0.6814
   },
   "IAF": {
-   "go": 28.7,
+   "go": 26.1,
    "posicao": 18,
    "n": 27,
-   "mediana": 33.8
+   "mediana": 29.1
   },
   "ICON": {
-   "go": 2.9,
-   "posicao": 9,
+   "go": 6.1,
+   "posicao": 16,
    "n": 27,
-   "mediana": 1.8
+   "mediana": 6.8
   },
   "CC": {
    "go": 2.48,
@@ -879,23 +907,29 @@
    "n": 27,
    "mediana": 2.732
   },
-  "ICT_ativos": {
-   "go": 0.6988,
+  "ICT_registro": {
+   "go": 0.6195,
    "posicao": 15,
    "n": 27,
-   "mediana": 0.6814
+   "mediana": 0.5491
   },
-  "ICON_ativos": {
-   "go": 6.1,
-   "posicao": 16,
+  "ICON_registro": {
+   "go": 2.9,
+   "posicao": 9,
    "n": 27,
-   "mediana": 6.8
+   "mediana": 1.8
+  },
+  "IAF_registro": {
+   "go": 28.7,
+   "posicao": 18,
+   "n": 27,
+   "mediana": 33.8
   },
   "IAF_vagas": {
-   "go": 51.9,
-   "posicao": 16,
+   "go": 49.3,
+   "posicao": 15,
    "n": 27,
-   "mediana": 55.2
+   "mediana": 51.2
   }
  },
  "regioes_densidade": {

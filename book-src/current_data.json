@@ -6,7 +6,7 @@
   "autor": "Farm. Dr. Edson Sidião de Souza Júnior",
   "evento": "XII Encontro Nacional de Coordenadores de Cursos de Farmácia — Brasília/DF, 23–24 jul 2026",
   "fonte_base": "Censo da Educação Superior 2025 (INEP/MEC; microdados publicados pelo INEP em 26/11/2026, processados em 07/12/2026); ENADE/CPC 2023 (INEP/MEC); IBGE estimativa 2026; CNES (mai/2026); Programa Farmácia Popular (out/2026); Observatório Nacional da Formação Farmacêutica",
-  "atualizacao": "Vagas, cursos, instituições, municípios e polos contam só a oferta em atividade; a que está em extinção é informada à parte. Vagas de 2024 e de 2025 não são comparáveis.",
+  "atualizacao": "Vagas, cursos, instituições, municípios e polos contam só a oferta em atividade; a que está em extinção é informada à parte. Polo é o local de oferta com registro de aluno no Censo. Vagas de 2024 e de 2025 não são comparáveis.",
   "edicao": "Edição Censo 2025 — microdados publicados pelo INEP em 26/11/2026, processados em 07/12/2026"
  },
  "kpis": [
@@ -345,15 +345,15 @@
   {
    "id": "ict",
    "nome": "Concentração Territorial (ICT)",
-   "valor": 0.62,
+   "valor": 0.699,
    "escala": "0–1 (menor é melhor)",
    "cor": "medio",
-   "formula": "ICT = ½ × (vagas na capital ÷ vagas presenciais) + ½ × (1 − municípios com registro ÷ 246).",
-   "valor_txt": "0,620",
+   "formula": "ICT = ½ × (vagas na capital ÷ vagas presenciais) + ½ × (1 − municípios com oferta ativa ÷ 246).",
+   "valor_txt": "0,699",
    "interp": "Goiás ocupa a 15ª posição (de 27 UFs). Goiânia concentra 53,6% das vagas presenciais.",
-   "faixas": "Mediana nacional: 0,549 · Goiás: 15º de 27 UFs",
+   "faixas": "Mediana nacional: 0,681 · Goiás: 15º de 27 UFs",
    "metodologia": "Índice padronizado do Observatório Nacional da Formação Farmacêutica — ver Cap. 2 (Metodologia) do livro nacional.",
-   "limitacoes": "Definição nacional: conta 73 municípios com qualquer registro, inclusive polos de cursos em extinção. Só com oferta ativa (34) o ICT seria 0,699."
+   "limitacoes": "Conta só os 34 municípios com oferta ativa. O Observatório Nacional publica 0,620, contando 73 municípios com qualquer registro, inclusive polos de cursos em extinção."
   },
   {
    "id": "iir",
@@ -449,28 +449,28 @@
   {
    "id": "iaf",
    "nome": "Adequação Formativa (IAF)",
-   "valor": 28.7,
+   "valor": 26.1,
    "escala": "0–100 (maior é melhor)",
    "cor": "alto",
    "formula": "IAF = 100 × média(qualidade, parcela avaliada, 1 − ICT) (Censo INEP 2025 + ENADE 2023).",
-   "valor_txt": "28,7",
-   "interp": "Goiás ocupa a 18ª posição (de 27 UFs), abaixo da mediana nacional (33,8).",
-   "faixas": "Mediana nacional: 33,8 · Goiás: 18º de 27 UFs",
+   "valor_txt": "26,1",
+   "interp": "Goiás ocupa a 18ª posição (de 27 UFs), abaixo da mediana nacional (29,1).",
+   "faixas": "Mediana nacional: 29,1 · Goiás: 18º de 27 UFs",
    "metodologia": "Índice padronizado do Observatório Nacional da Formação Farmacêutica — ver Cap. 2 do livro nacional.",
-   "limitacoes": "Definição nacional: a 'parcela avaliada' usa concluintes participantes do ENADE ÷ vagas presenciais. Com as vagas dos cursos avaliados, o IAF seria 51,9 (16º; mediana 55,2)."
+   "limitacoes": "A 'parcela avaliada' segue o Observatório Nacional: concluintes participantes do ENADE ÷ vagas presenciais. Com as vagas dos cursos avaliados, o IAF seria 49,3 (15º; mediana 51,2). Publicado nacionalmente: 28,7."
   },
   {
    "id": "icon",
    "nome": "Cobertura Assistencial (ICON)",
-   "valor": 2.9,
+   "valor": 6.1,
    "escala": "contínuo (maior é melhor)",
-   "cor": "baixo",
+   "cor": "medio",
    "formula": "ICON = municípios com Farmácia Popular ÷ municípios com curso de Farmácia",
-   "valor_txt": "2,9",
-   "interp": "Goiás ocupa a 9ª posição (de 27 UFs): 209 municípios com Farmácia Popular para 73 com registro de curso.",
-   "faixas": "Mediana nacional: 1,8 · Goiás: 9º de 27 UFs",
-   "metodologia": "Municípios com Farmácia Popular (out/2026) ÷ municípios com registro de curso (Censo INEP 2025).",
-   "limitacoes": "Definição nacional (conta polos em extinção). Só com oferta ativa o ICON seria 6,1 (16º): o indicador sobe quando a oferta encolhe."
+   "valor_txt": "6,1",
+   "interp": "Goiás ocupa a 16ª posição (de 27 UFs): 209 municípios com Farmácia Popular para 34 com oferta ativa, razão abaixo da mediana nacional.",
+   "faixas": "Mediana nacional: 6,8 · Goiás: 16º de 27 UFs",
+   "metodologia": "Municípios com Farmácia Popular (out/2026) ÷ municípios com oferta ativa (Censo INEP 2025).",
+   "limitacoes": "O indicador sobe quando a oferta encolhe. O Observatório Nacional publica 2,9, contando municípios com qualquer registro de curso."
   },
   {
    "id": "hhi",
@@ -488,12 +488,12 @@
   {
    "id": "e",
    "nome": "Equidade Territorial (E)",
-   "valor": 0.38,
+   "valor": 0.301,
    "escala": "0–1 (maior é melhor)",
    "cor": "medio",
    "formula": "E = 1 − ICT",
-   "valor_txt": "0,380",
-   "interp": "Complemento do ICT (0,620). O valor de 2024 era 0,414.",
+   "valor_txt": "0,301",
+   "interp": "Complemento do ICT (0,699). O valor de 2024 era 0,414.",
    "faixas": ">0,66 alta · 0,34–0,66 moderada · ≤0,33 baixa",
    "metodologia": "Complemento direto do Índice de Concentração Territorial (Observatório Nacional).",
    "limitacoes": "Herda a definição e os limites do ICT."

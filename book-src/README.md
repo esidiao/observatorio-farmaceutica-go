@@ -21,7 +21,8 @@ lida do caminho em `OBS_CPC_XLSX`.
 
 ```
 python dados_go.py --ano 2024 --censo-dir <dir 2024> --saida numeros_2024.json
-python dados_go.py --ano 2025 --censo-dir <dir 2025> --saida numeros_2025.json
+python dados_go.py --ano 2025 --censo-dir <dir 2025> --saida numeros_2025.json \
+    --local-oferta <dados>/ces2025_microdados_tabela_local_oferta.csv
 python conferir_2024.py      # prova que o método reproduz a edição anterior
 python montar_data.py        # numeros -> current_data.json (o DATA do painel)
 python build_charts.py
